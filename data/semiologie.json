@@ -1,0 +1,147 @@
+[
+ {
+  "id": "rouge",
+  "titre": "Le rouge",
+  "texte": "Le rouge est l’une des couleurs les plus répandues sur les drapeaux du monde. Il évoque le plus souvent le sang, mais le sens varie : sang versé pour l’indépendance, sang des martyrs, sacrifice des défenseurs de la patrie, parfois sang du peuple ou lien de parenté. Il peut aussi symboliser le courage, la force, la révolution et le socialisme, en écho aux drapeaux rouges du mouvement ouvrier.\n\nDans d’autres cultures, notamment en Asie orientale, le rouge est avant tout une couleur de chance, de joie et de prospérité. Certains pays y voient la terre ou le soleil. Ces lectures sont des interprétations officielles ou courantes, et un même rouge peut porter plusieurs sens à la fois."
+ },
+ {
+  "id": "blanc",
+  "titre": "Le blanc",
+  "texte": "Le blanc évoque la paix, la pureté, l’honnêteté et l’innocence, des associations très répandues dans les symboliques occidentales. Certains drapeaux l’expliquent aussi par un élément du paysage, comme la neige ou les nuages, ou par l’espoir d’un avenir sans conflit. Dans le champ des drapeaux, il sert souvent à séparer des couleurs vives et à rendre l’ensemble plus lisible.\n\nSon histoire est cependant ambiguë. En Europe, il fut la couleur de la monarchie française avant la Révolution, ce qui en fit un emblème royaliste. Un drapeau blanc, brandi seul, signifie dans la pratique militaire la volonté de négocier ou de se rendre. Dans le monde arabe, le blanc est parfois rattaché à une dynastie ancienne. Les significations officielles restent propres à chaque pays."
+ },
+ {
+  "id": "bleu",
+  "titre": "Le bleu",
+  "texte": "Le bleu rappelle d’abord les deux grands espaces qui bordent les terres : le ciel et la mer. Il apparaît donc sur de nombreux drapeaux de pays côtiers ou insulaires, où il désigne l’océan ou l’horizon. Il porte aussi des valeurs plus abstraites, comme la liberté, la vigilance, la justice, la loyauté ou la paix, selon la déclaration officielle de chaque État.\n\nSon usage a une histoire politique : le bleu fut l’une des trois couleurs de la Révolution française, il figure dans les couleurs panslaves, et il est devenu la teinte des organisations internationales, des Nations unies comme de l’Union européenne. Il n’a pas de sens religieux unique : certains pays y voient une référence spirituelle, d’autres un simple rappel géographique ou une couleur héritée d’une dynastie."
+ },
+ {
+  "id": "vert",
+  "titre": "Le vert",
+  "texte": "Le vert renvoie spontanément à la végétation : forêts, plaines cultivées, fertilité, agriculture et richesses naturelles. Beaucoup de pays le choisissent pour dire l’espoir et la prospérité de la terre. Il est aussi, de longue date, associé à l’islam, ce qui explique sa présence sur les drapeaux de nombreux États de culture musulmane, où il peut représenter la foi, le paradis ou le Prophète.\n\nD’autres lectures coexistent. En Irlande, il est lié à la tradition catholique et à l’identité nationale. Dans les couleurs panarabes comme panafricaines, il a une valeur de ralliement, avec des nuances différentes : dynastie ou fertilité selon le cas. Il peut aussi exprimer un choix politique, comme celui d’un drapeau entièrement vert adopté par un régime pour marquer sa doctrine. Le même vert n’a donc pas la même histoire partout."
+ },
+ {
+  "id": "jaune",
+  "titre": "Le jaune et l’or",
+  "texte": "Le jaune et l’or évoquent la lumière du soleil et les richesses du sol : minerais précieux, moissons, abondance. Les drapeaux les emploient pour signifier la prospérité, la générosité, la justice ou la sagesse. Dans de nombreux pays, il est associé aux ressources minières, ou à des plaines couvertes de céréales.\n\nLe jaune a aussi une portée symbolique plus ancienne. En héraldique, l’or est un métal noble, souvent lié à la monarchie ou à la noblesse. Le jaune des couleurs panafricaines, associé au vert et au rouge, est lu comme la richesse du continent. En Asie orientale, le jaune a longtemps été la couleur impériale. Dans le christianisme, l’or et le jaune évoquent parfois la lumière divine, d’où leur présence sur certains drapeaux religieux. Les explications officielles varient donc nettement d’un pays à l’autre."
+ },
+ {
+  "id": "noir",
+  "titre": "Le noir",
+  "texte": "Le noir est une couleur plus rare, souvent chargée d’un sens historique fort. Dans les drapeaux africains, il désigne généralement le peuple du pays ou du continent, ainsi que l’affirmation de son identité. Dans les couleurs panarabes, il est traditionnellement rattaché à une grande dynastie de l’histoire arabe, ou plus largement à la lutte contre l’oppression passée.\n\nEn Europe, le noir a pu évoquer la détermination ou la mémoire d’un engagement politique ; le drapeau allemand l’a hérité du XIXe siècle, avec des explications variées. Ailleurs, il rappelle le sol, la nuit, les roches volcaniques ou les minerais. Le noir a également une face sombre : deuil, anarchisme, piraterie dans la culture populaire. Un drapeau noir seul n’est pas un emblème national. Sa signification dépend toujours du contexte, de l’époque et du texte officiel."
+ },
+ {
+  "id": "orange",
+  "titre": "L’orange",
+  "texte": "L’orange est peu fréquent sur les drapeaux nationaux, et son sens est très variable. En Irlande, il représente la communauté protestante, en référence à Guillaume d’Orange, et sa présence entre le vert et le blanc exprime l’espoir d’une paix durable. Aux Pays-Bas, il rappelle la maison d’Orange-Nassau, dynastie liée à l’indépendance du pays ; elle donne aussi aux supporters et à l’équipe nationale leur couleur.\n\nDans d’autres pays, l’orange évoque la terre, le sable du désert ou la savane, ou encore le courage et le sacrifice, le safran étant en Inde lié aux traditions spirituelles. En Côte d’Ivoire comme au Niger, il peut aussi représenter la savane, le Sahara ou la vitalité du pays. La lecture officielle est donc propre à chaque drapeau."
+ },
+ {
+  "id": "violet",
+  "titre": "Le violet",
+  "texte": "Le violet est la couleur la plus rare sur les drapeaux nationaux. Cela s’explique en partie par l’histoire des teintures : le pourpre, extrait de coquillages, était hautement coûteux dans l’Antiquité et réservé aux empereurs, aux rois et aux dignitaires. Il est resté synonyme de pouvoir, de rang et de prestige, mais aussi de spiritualité ou de deuil dans certaines traditions.\n\nSur les drapeaux actuels, il ne se trouve guère que dans de petits détails d’un emblème, comme le plumage d’un oiseau ou une partie d’un motif, et presque jamais en grand aplat. Dans l’histoire, il a pu servir de couleur politique : la bande violette de certains drapeaux républicains espagnols en est un exemple. Son extrême rareté fait de lui un indice utile pour reconnaître un drapeau, plus qu’un symbole systématique."
+ },
+ {
+  "id": "brun",
+  "titre": "Le brun et le marron",
+  "texte": "Le brun, ou le marron, est une couleur exceptionnelle sur les drapeaux. Lorsqu’il apparaît, il évoque généralement la terre, le sol cultivé, les montagnes ou la richesse du territoire. Il est plus souvent présent dans un emblème que dans le champ du drapeau : plumage, tronc d’arbre, outil, bâtiment ou animal représenté de façon naturaliste.\n\nUne teinte proche, le grenat ou le bordeaux, existe sur de rares drapeaux. Elle est parfois présentée comme un rouge transformé par la teinture traditionnelle ou par la chaleur ; ces récits relèvent plutôt de l’interprétation courante que d’une explication officielle. Comme pour le violet, sa rareté est une information en soi, plus qu’un symbole attaché à une signification universelle."
+ },
+ {
+  "id": "etoile",
+  "titre": "L’étoile",
+  "texte": "L’étoile est l’un des motifs les plus fréquents des drapeaux. Elle signifie le plus souvent l’unité, la liberté, l’espoir ou la guidance. Selon les pays, chaque pointe ou chaque étoile représente une province, un peuple, une région ou un principe. Dans certains drapeaux, le nombre d’étoiles change avec l’histoire du pays, par exemple lorsque de nouvelles entités rejoignent l’ensemble.\n\nLa forme compte autant que le nombre. L’étoile à cinq branches est la plus courante ; elle est liée à la tradition révolutionnaire et socialiste dans plusieurs États, mais pas partout : elle y a un autre sens. L’étoile noire de certains drapeaux africains évoque la libération du continent. L’étoile à six branches renvoie à des traditions différentes, selon le contexte. L’étoile peut enfin être associée à un croissant ou à un soleil, avec une lecture religieuse ou cosmique."
+ },
+ {
+  "id": "croissant",
+  "titre": "Le croissant",
+  "texte": "Le croissant est aujourd’hui largement associé à l’islam, et on le trouve sur les drapeaux de plusieurs États de culture musulmane, souvent accompagné d’une étoile. Cette association est surtout due à l’Empire ottoman, dont l’emblème a influencé de nombreux drapeaux ultérieurs. La religion n’est cependant pas l’explication unique : le croissant est un symbole bien plus ancien, présent dans l’Antiquité et chez les Byzantins, sans lien direct avec l’islam.\n\nLes explications officielles varient. Pour certains pays, le croissant représente la foi ; pour d’autres, il évoque la lune nouvelle et le renouveau, l’espoir d’une jeune nation, ou une tradition locale. Une légende bien connue lie le croissant turc à un rêve ou à un reflet dans l’eau, mais elle n’a pas de fondement historique établi. Le sens exact doit donc toujours être vérifié pays par pays."
+ },
+ {
+  "id": "croix",
+  "titre": "La croix",
+  "texte": "La croix est un symbole chrétien omniprésent, et elle apparaît sur les drapeaux de nombreux pays de tradition chrétienne. Sa forme varie : la croix latine, la croix grecque aux branches égales, la croix de saint Georges, la croix pattée ou la croix de Malte. Chaque forme renvoie à une tradition, à un ordre religieux ou à un saint patron.\n\nLes drapeaux en croix peuvent exprimer la foi, mais aussi une histoire politique et militaire : bannières de croisés, enseignes de marine, emblèmes d’ordres chevaleresques. Dans plusieurs pays, la croix a perdu sa fonction strictement religieuse pour devenir un symbole d’identité nationale. La croix de la Suisse, aux branches égales, est une croix d’origine médiévale qui est aussi devenue un symbole de neutralité. Les croix en diagonale forment un autre motif, le sautoir."
+ },
+ {
+  "id": "croix-nordique",
+  "titre": "La croix nordique",
+  "texte": "La croix nordique, ou croix scandinave, se reconnaît à sa branche verticale décalée vers le mât. Elle est présente sur les drapeaux du Danemark, de la Suède, de la Norvège, de la Finlande, de l’Islande, ainsi que de territoires associés comme les îles Féroé. C’est un symbole chrétien, adapté par chacun de ces pays avec ses propres couleurs.\n\nLe drapeau danois est généralement considéré comme le plus ancien de la famille, et une légende médiévale en raconte l’origine céleste ; il s’agit d’un récit traditionnel et non d’un fait établi. Les autres pays ont ensuite choisi la même disposition pour exprimer leurs liens historiques, tout en y mettant leurs teintes propres. Au-delà du Nord, le modèle a été repris par des régions et des collectivités. La croix nordique est devenue un signe de reconnaissance d’une identité régionale, au-delà de son origine religieuse."
+ },
+ {
+  "id": "saltire",
+  "titre": "Le sautoir",
+  "texte": "Le sautoir, ou croix en X, est une croix en diagonale qui s’étend d’un coin à l’autre du drapeau. Sa forme est liée au martyre de saint André, que la tradition dit crucifié sur une croix de ce type. Elle est ainsi devenue l’emblème de l’Écosse, et plusieurs pays ou régions où saint André est vénéré l’ont reprise.\n\nLe sautoir a d’autres origines. La croix de saint Patrick, rouge sur blanc, a été associée à l’Irlande, et entre dans la composition de l’Union Jack. Plus généralement, ce motif a servi à des drapeaux maritimes et militaires, ainsi qu’à des emblèmes de ligues et de régions. Sur certains drapeaux nationaux, il ne renvoie plus à un saint mais à l’unité du pays ou à une symbolique propre. Comme souvent, il faut distinguer la forme, d’origine religieuse, et la signification donnée par chaque État."
+ },
+ {
+  "id": "soleil",
+  "titre": "Le soleil",
+  "texte": "Le soleil est un symbole d’une grande diversité. Il évoque la lumière, la vie, l’énergie et l’espoir d’un renouveau ; sur les drapeaux de pays récemment indépendants, il représente souvent l’aube d’une nouvelle ère. Le Japon en fait son emblème sous la forme d’un disque rouge, en lien avec la tradition du pays du soleil levant.\n\nSelon les cultures, il peut renvoyer à des figures différentes. En Amérique du Sud, plusieurs drapeaux montrent un soleil dit « de Mai », associé à l’indépendance et à l’héritage des peuples précolombiens. Ailleurs, il symbolise une divinité, un souverain ou la nation entière. Le nombre de rayons peut avoir un sens, ou être simplement décoratif. Le soleil peut être entier, levant, ou à moitié visible sur l’horizon. Dans certains cas, il a aussi une valeur politique : un astre unique, ou un symbole d’unité de plusieurs peuples."
+ },
+ {
+  "id": "aigle",
+  "titre": "L’aigle",
+  "texte": "L’aigle est l’emblème de la puissance, de la souveraineté et de la vigilance. Dans l’Antiquité, il était l’enseigne des légions romaines, et il a ensuite été repris par de nombreux empires et monarchies européennes. On le retrouve ainsi sur beaucoup d’armoiries, parfois à deux têtes pour évoquer un pouvoir qui regarde à l’est comme à l’ouest, ou deux couronnes réunies.\n\nSur les drapeaux, son sens dépend du pays. Au Mexique, l’aigle posé sur un cactus dévorant un serpent renvoie à une légende fondatrice de l’ancien peuple aztèque. En Albanie, l’aigle bicéphale est lié à un héros national et à l’histoire médiévale. Dans le monde arabe, certains aigles évoquent un souverain historique ou le nationalisme panarabe, sans rapport avec l’aigle européen. Rapace noble, il est ainsi presque toujours un signe de force ou de dignité, mais avec un récit local propre à chaque drapeau."
+ },
+ {
+  "id": "lion",
+  "titre": "Le lion",
+  "texte": "Le lion est, dans de nombreuses cultures, le roi des animaux : il symbolise la force, le courage et la majesté. Les drapeaux qui le représentent y ajoutent des significations locales. Au Sri Lanka, le lion tenant une épée renvoie à l’héritage de la majorité cinghalaise et à l’histoire ancienne de l’île, tandis que les bandes qui l’accompagnent évoquent les autres communautés.\n\nEn Europe, le lion appartient surtout à l’héraldique, où il peut être rampant, passant ou couronné, et il figure sur des armoiries plus souvent que sur les drapeaux eux-mêmes. En Afrique, il a longtemps été lié à la royauté ; l’ancien drapeau impérial éthiopien portait un lion tenant une croix. En Perse, un lion tenant un sabre devant un soleil fut l’emblème avant 1979. Dans tous les cas, le lion vient affirmer une souveraineté ou une dignité."
+ },
+ {
+  "id": "blason",
+  "titre": "Les armoiries et emblèmes complexes",
+  "texte": "Certains drapeaux portent un blason, un écusson ou un emblème détaillé. Cette tradition vient de l’héraldique médiévale, où chaque figure avait un sens précis : couleurs, animaux, couronnes, châteaux, symboles de métiers ou de régions. Placé au centre du drapeau, il résume l’histoire d’un pays ou de sa dynastie.\n\nLe contenu varie beaucoup. Le blason peut réunir les anciens royaumes qui ont formé un État, évoquer les ressources, rappeler une victoire ou exprimer des valeurs. Dans certains cas, il comprend une devise, des supports comme des animaux ou des colonnes, et une couronne. Ces emblèmes sont souvent riches de détails que l’on ne comprend qu’en consultant l’explication officielle. Cela rend aussi ces drapeaux faciles à confondre à distance, et difficiles à dessiner de mémoire. Beaucoup de drapeaux de ce type ont conservé leur blason après un changement de régime, d’autres l’ont retiré pour symboliser une rupture."
+ },
+ {
+  "id": "animal",
+  "titre": "Les animaux",
+  "texte": "En dehors du lion et de l’aigle, quelques drapeaux montrent d’autres animaux, choisis pour leur valeur nationale. Au Bhoutan, un dragon blanc traverse le drapeau et symbolise le pays lui-même, dont le nom signifie en langue locale la terre du dragon tonnerre. Au Guatemala, c’est un oiseau, le quetzal, lié à la liberté et vénéré depuis les cultures mayas. En Ouganda, une grue couronnée, oiseau emblématique, occupe le centre.\n\nD’autres drapeaux de la région pacifique ou caribéenne représentent des oiseaux locaux : oiseau de paradis, frégate, perroquet endémique. Ils évoquent la nature propre à un territoire, parfois un lien avec des traditions ou des légendes. Le dragon est aussi présent au pays de Galles, où il est un emblème de longue tradition. Ces animaux disent surtout l’attachement à une faune particulière ou à un patrimoine culturel, et leur signification est propre à chaque pays."
+ },
+ {
+  "id": "plante",
+  "titre": "Les plantes",
+  "texte": "Les plantes présentes sur les drapeaux renvoient presque toujours à l’identité naturelle d’un pays. Le cèdre du Liban symbolise la force, la longévité et la pérennité, et il a une longue présence dans l’histoire et la littérature de la région. La feuille d’érable du Canada est un emblème qui s’est installé progressivement dans le pays, avant de devenir celui de son drapeau.\n\nLe rameau d’olivier, très répandu, est un symbole de paix hérité de l’Antiquité : on le retrouve dans des couronnes ou des branches entourant une carte ou un emblème. Le palmier évoque l’oasis, la prospérité ou l’indépendance, selon les cas. D’autres drapeaux montrent des fleurs, des épis ou des arbres locaux, souvent liés à l’agriculture. L’emploi d’une plante peut être discret, comme un simple détail dans un blason, ou être le motif unique du drapeau."
+ },
+ {
+  "id": "inscription",
+  "titre": "Les inscriptions et la calligraphie",
+  "texte": "Quelques drapeaux comportent du texte, ce qui les distingue nettement. Dans plusieurs pays de culture musulmane, on trouve une profession de foi ou une invocation religieuse en calligraphie arabe ; le respect dû à ce texte sacré y est une préoccupation réelle, qui influence la manière de les utiliser. Certains écrivent la phrase en style traditionnel, d’autres de manière plus stylisée.\n\nEn dehors du monde arabe, des mots ou une devise peuvent apparaître sur un ruban, un bandeau ou un blason, comme une formule d’unité, de liberté ou de progrès. Dans les langues d’origine, ces textes ont une valeur de principe politique ou civique. Un drapeau avec un texte est souvent plus facile à identifier, mais plus difficile à reproduire exactement. La lisibilité et le choix de l’écriture sont aussi des décisions symboliques."
+ },
+ {
+  "id": "arme",
+  "titre": "Les armes",
+  "texte": "Quelques drapeaux montrent des armes : épée, sabre, lance, poignard, fusil. Leur sens varie énormément. Elles peuvent rappeler la lutte pour l’indépendance, la défense du territoire ou le droit du pays à se protéger ; elles peuvent aussi symboliser la justice, l’autorité ou une tradition guerrière historique.\n\nL’Arabie saoudite associe une épée à une profession de foi, et l’épée évoque la défense de la religion et la justice. Au Mozambique, un fusil d’assaut est placé aux côtés d’un livre et d’une houe, pour représenter la défense, l’éducation et le travail agricole. Au Kenya, un bouclier traditionnel et des lances renvoient à la défense de la liberté. À Oman, un poignard courbe et des épées croisées sont un emblème historique. Ces armes sont à lire en contexte : il s’agit souvent d’un symbole de souveraineté, jamais seulement d’une menace."
+ },
+ {
+  "id": "tricolore",
+  "titre": "Le tricolore",
+  "texte": "Le drapeau tricolore, composé de trois bandes de couleurs égales, s’est imposé comme le modèle le plus répandu. Son origine moderne se rattache à la Révolution française, où il a remplacé les emblèmes royaux et incarné la souveraineté du peuple. Une tradition antérieure existait aussi aux Pays-Bas, qui ont eux aussi inspiré cette forme.\n\nAu cours des siècles suivants, ce modèle s’est diffusé largement : en Europe, au gré des révolutions et des mouvements nationaux, puis en Amérique latine, en Afrique et en Asie. Les bandes peuvent être verticales ou horizontales, et chaque pays choisit ses couleurs et leur signification. Adopter un tricolore a souvent signifié une rupture avec un ordre ancien et un attachement à l’idée de nation moderne. La simplicité de la forme la rend facile à reconnaître, à reproduire et à brandir, ce qui explique son succès durable."
+ },
+ {
+  "id": "couleurs-panarabes",
+  "titre": "Les couleurs panarabes",
+  "texte": "Les couleurs panarabes sont le noir, le blanc, le vert et le rouge. Elles ont été popularisées par la révolte arabe de 1916 contre l’Empire ottoman, dont le drapeau combinait ces teintes. Elles ont ensuite été reprises par de nombreux États, souvent associées à un triangle, des bandes horizontales ou une étoile.\n\nLa tradition leur attribue des significations : noir, blanc, vert et rouge renverraient à des dynasties ou à des périodes de l’histoire arabe, ou à des qualités comme la bravoure et la paix. Cette lecture dynastique est une interprétation répandue, mais elle n’est pas toujours reprise telle quelle par les textes officiels. Le noir, le blanc et le rouge, avec parfois un vert, ont aussi marqué une autre famille, issue de l’époque du nationalisme arabe du XXe siècle. Elles restent un signe de ralliement culturel et politique."
+ },
+ {
+  "id": "couleurs-panafricaines",
+  "titre": "Les couleurs panafricaines",
+  "texte": "Les couleurs panafricaines sont le vert, le jaune ou l’or, et le rouge. Elles tirent leur prestige de l’Éthiopie, ancien royaume qui a su préserver son indépendance face à la colonisation européenne et qui est devenu pour beaucoup d’Africains un symbole de résistance. Son drapeau a ensuite été pris comme modèle.\n\nAu moment des indépendances, le Ghana, premier pays d’Afrique subsaharienne à accéder à la souveraineté à la fin des années 1950, adopte ces couleurs avec une étoile noire. D’autres États, nouvellement indépendants, ont repris la même combinaison, avec des variantes. Les interprétations changent : rouge pour le sang des luttes, jaune pour les richesses, vert pour la terre, selon les cas. Les mêmes couleurs sont aussi un signe de solidarité entre peuples africains et de la diaspora, notamment dans les mouvements culturels qui s’y réfèrent."
+ },
+ {
+  "id": "couleurs-panslaves",
+  "titre": "Les couleurs panslaves",
+  "texte": "Les couleurs panslaves sont le blanc, le bleu et le rouge. Elles tirent leur origine du drapeau de la Russie, devenu au XIXe siècle une référence pour les peuples slaves de l’Europe centrale et des Balkans. Lors du congrès slave de Prague en 1848, ces couleurs ont été adoptées comme emblème d’une solidarité entre les peuples slaves.\n\nElles ont ensuite été reprises par plusieurs pays, comme la Slovaquie, la Slovénie, la Serbie, la Croatie ou la Tchéquie, avec des dispositions différentes. On les trouve aussi bien dans des tricolores horizontaux que dans des drapeaux avec un blason ou un triangle. Le sens de chaque couleur dépend des pays : on a pu lire dans le blanc, le bleu et le rouge des références à des régions, à la foi ou à la fraternité. Ces teintes évoquent un héritage culturel commun, mais ne désignent pas une organisation politique unique."
+ },
+ {
+  "id": "union-jack",
+  "titre": "L’Union Jack en canton",
+  "texte": "Le canton est le quart supérieur du drapeau, près du mât. Plusieurs pays ont gardé l’Union Jack britannique dans cet emplacement, héritage de l’époque où ils faisaient partie de l’Empire britannique ou de son voisinage. C’est le cas de l’Australie, de la Nouvelle-Zélande, des Fidji et de Tuvalu, ainsi que de nombreux territoires associés.\n\nL’Union Jack lui-même combine les croix de trois saints patrons : saint Georges, saint André et saint Patrick. Sa présence dans un canton signale un lien historique, mais il ne dit rien du statut actuel : certains pays sont des monarchies partageant le même souverain, d’autres sont devenus républicains tout en gardant le motif. Plusieurs États ont abandonné l’Union Jack pour affirmer leur identité propre, tandis que d’autres débattent régulièrement de son maintien. Le reste du drapeau, étoiles ou emblèmes, distingue chaque pays."
+ },
+ {
+  "id": "drapeaux-jumeaux",
+  "titre": "Les drapeaux jumeaux",
+  "texte": "Certains drapeaux sont presque identiques, ce qui rend l’identification délicate. Monaco et l’Indonésie arborent le même rouge et blanc en deux bandes horizontales, à des proportions légèrement différentes ; la Pologne présente le blanc au-dessus du rouge. La Roumanie et le Tchad partagent le bleu, le jaune et le rouge, avec une nuance de bleu qui diffère.\n\nD’autres paires reposent sur une ressemblance de couleurs ou d’ordre : le Mali et la Guinée utilisent les couleurs panafricaines en bandes inversées, tandis que le Sénégal ajoute une étoile verte. L’Irlande et la Côte d’Ivoire inversent l’orange et le vert. Ces ressemblances sont le plus souvent des coïncidences historiques, parfois le fruit d’influences communes, et ont parfois donné lieu à des discussions officielles. Pour les distinguer, on regarde l’ordre des couleurs, les proportions, la nuance exacte et les éventuels détails."
+ },
+ {
+  "id": "sans-symbole",
+  "titre": "Les drapeaux sans symbole",
+  "texte": "Beaucoup de drapeaux ne contiennent aucun emblème : ils se composent uniquement de bandes ou de champs de couleur. Cette sobriété a des racines pratiques et politiques. Un drapeau simple est facile à fabriquer, à reconnaître de loin et à reproduire, ce qui explique sa fréquence parmi les tricolores issus de la tradition révolutionnaire.\n\nLe choix d’un drapeau sans symbole peut aussi traduire une volonté d’éviter les emblèmes religieux, royaux ou dynastiques, au profit de l’idée d’une nation laïque et unie. Les couleurs prennent alors tout le poids symbolique. La France, l’Italie, l’Allemagne, les Pays-Bas ou la Russie en offrent des exemples. Il existe aussi des cas particuliers, comme un drapeau entièrement vert adopté pour des raisons idéologiques. Dans ces drapeaux, l’ordre, la proportion et la nuance des couleurs suffisent à identifier le pays, d’où l’importance des détails."
+ }
+]

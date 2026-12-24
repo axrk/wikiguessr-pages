@@ -1,0 +1,402 @@
+# Géographie du monde : lieux connus et internationaux (un titre fr.wikipedia par ligne ; # = commentaire).
+# Tirés à part du pool « intermédiaire » (réglage GEO_SHARE), sans filtre de popularité.
+
+# Pays d'Europe
+Allemagne
+Autriche
+Belgique
+Bulgarie
+Croatie
+Danemark
+Espagne
+Estonie
+Finlande
+Grèce
+Hongrie
+Irlande (pays)
+Islande
+Italie
+Lettonie
+Lituanie
+Luxembourg
+Malte
+Norvège
+Pays-Bas
+Pologne
+Portugal
+Roumanie
+Royaume-Uni
+Russie
+Serbie
+Slovaquie
+Slovénie
+Suède
+Suisse
+Tchéquie
+Ukraine
+Biélorussie
+Albanie
+Macédoine du Nord
+Monténégro
+Bosnie-Herzégovine
+Moldavie
+Liechtenstein
+Monaco
+Andorre
+Saint-Marin
+Vatican
+
+# Pays d'Asie
+Afghanistan
+Arabie saoudite
+Arménie
+Azerbaïdjan
+Bangladesh
+Birmanie
+Cambodge
+Chine
+Corée du Nord
+Corée du Sud
+Émirats arabes unis
+Géorgie (pays)
+Inde
+Indonésie
+Irak
+Iran
+Israël
+Japon
+Jordanie
+Kazakhstan
+Koweït
+Laos
+Liban
+Malaisie
+Mongolie
+Népal
+Ouzbékistan
+Pakistan
+Philippines
+Qatar
+Singapour
+Sri Lanka
+Syrie
+Taïwan
+Thaïlande
+Turquie
+Viêt Nam
+Yémen
+Bhoutan
+Brunei
+Oman
+
+# Pays d'Afrique
+Afrique du Sud
+Algérie
+Angola
+Bénin
+Botswana
+Burkina Faso
+Cameroun
+Côte d'Ivoire
+Égypte
+Éthiopie
+Gabon
+Ghana
+Guinée
+Kenya
+Libye
+Madagascar
+Mali
+Maroc
+Maurice (pays)
+Mauritanie
+Mozambique
+Namibie
+Niger
+Nigeria
+Ouganda
+République démocratique du Congo
+Rwanda
+Sénégal
+Somalie
+Soudan
+Tanzanie
+Tchad
+Togo
+Tunisie
+Zambie
+Zimbabwe
+Érythrée
+Djibouti
+Cap-Vert
+Seychelles
+
+# Pays des Amériques et d'Océanie
+Argentine
+Bolivie
+Brésil
+Canada
+Chili
+Colombie
+Costa Rica
+Cuba
+Équateur (pays)
+États-Unis
+Guatemala
+Haïti
+Honduras
+Jamaïque
+Mexique
+Nicaragua
+Panama
+Paraguay
+Pérou
+République dominicaine
+Salvador
+Uruguay
+Venezuela
+Australie
+Nouvelle-Zélande
+Fidji
+Papouasie-Nouvelle-Guinée
+
+# Capitales et grandes villes du monde
+Paris
+Londres
+Berlin
+Madrid
+Rome
+Lisbonne
+Vienne (Autriche)
+Prague
+Budapest
+Varsovie
+Athènes
+Bruxelles
+Amsterdam
+Copenhague
+Stockholm
+Oslo
+Helsinki
+Dublin
+Édimbourg
+Moscou
+Saint-Pétersbourg
+Kiev
+Istanbul
+Ankara
+Jérusalem
+Tel Aviv-Jaffa
+Beyrouth
+Damas
+Bagdad
+Téhéran
+Riyad
+La Mecque
+Dubaï
+Le Caire
+Alexandrie
+Tunis
+Alger
+Casablanca
+Marrakech
+Dakar
+Lagos
+Nairobi
+Addis-Abeba
+Johannesbourg
+Le Cap
+Kinshasa
+Pékin
+Shanghai
+Hong Kong
+Canton (Chine)
+Tokyo
+Kyoto
+Osaka
+Séoul
+Bangkok
+Singapour
+Hanoï
+Jakarta
+Manille
+Kuala Lumpur
+Delhi
+Bombay
+Calcutta
+Katmandou
+Karachi
+Sydney
+Melbourne
+Auckland
+New York
+Los Angeles
+Chicago
+San Francisco
+Washington (district de Columbia)
+La Nouvelle-Orléans
+Las Vegas
+Montréal
+Québec (ville)
+Toronto
+Vancouver
+Mexico
+La Havane
+Bogota
+Lima
+Buenos Aires
+Rio de Janeiro
+São Paulo
+Santiago du Chili
+Brasilia
+Cuzco
+Venise
+Florence
+Naples
+Milan
+Barcelone
+Séville
+Grenade (Espagne)
+Porto
+Salzbourg
+Cracovie
+Dubrovnik
+Bruges
+Tombouctou
+Samarcande
+Pétra
+Angkor
+
+# Fleuves, lacs, mers, océans
+Nil
+Amazone (fleuve)
+Mississippi
+Missouri (rivière)
+Yangzi Jiang
+Fleuve Jaune
+Mékong
+Gange
+Indus
+Danube
+Rhin
+Volga
+Congo (fleuve)
+Niger (fleuve)
+Zambèze
+Tigre
+Euphrate
+Jourdain
+Colorado (fleuve)
+Saint-Laurent (fleuve)
+Orénoque
+Lac Victoria
+Lac Tanganyika
+Lac Baïkal
+Lac Léman
+Lac de Constance
+Lac Majeur
+Lac Titicaca
+Grands Lacs (Amérique du Nord)
+Lac Supérieur
+Mer Méditerranée
+Mer Noire
+Mer Caspienne
+Mer Rouge
+Mer Morte
+Mer du Nord
+Mer Baltique
+Mer d'Aral
+Océan Atlantique
+Océan Pacifique
+Océan Indien
+Océan Arctique
+Océan Austral
+Détroit de Gibraltar
+Détroit du Bosphore
+Canal de Suez
+Canal de Panama
+Golfe Persique
+
+# Montagnes, déserts, volcans, îles, régions naturelles
+Alpes
+Pyrénées
+Carpates
+Apennins
+Caucase
+Oural
+Himalaya
+Everest
+K2
+Mont Fuji
+Kilimandjaro
+Mont Blanc
+Cervin
+Etna
+Vésuve
+Krakatoa
+Mont Saint Helens
+Andes
+Aconcagua
+Rocheuses
+Appalaches
+Alaska
+Hawaï
+Sahara
+Désert de Gobi
+Désert du Kalahari
+Désert d'Arabie
+Désert du Namib
+Désert d'Atacama
+Amazonie
+Forêt tropicale
+Savane
+Steppe
+Toundra
+Taïga
+Sibérie
+Patagonie
+Terre de Feu
+Antarctique
+Arctique
+Groenland
+Madagascar
+Sri Lanka
+Bornéo
+Sumatra
+Java (île)
+Nouvelle-Guinée
+Sicile
+Sardaigne
+Corse
+Crète
+Chypre
+Malte
+Îles Canaries
+Açores
+Bahamas
+Caraïbes
+Polynésie
+Mélanésie
+Micronésie
+Galápagos
+Île de Pâques
+Grande Barrière de corail
+Péninsule ibérique
+Péninsule arabique
+Péninsule du Sinaï
+Balkans
+Scandinavie
+Caucase
+Asie centrale
+Moyen-Orient
+Maghreb
+Sahel
+Corne de l'Afrique
+Afrique subsaharienne
+Amérique latine
+Proche-Orient
+Extrême-Orient
+Asie du Sud-Est
+Mésopotamie
+Anatolie
+Levant

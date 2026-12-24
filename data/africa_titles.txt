@@ -1,0 +1,497 @@
+# Afrique : pays, villes, monuments, reliefs, histoire, culture, nature (un titre fr.wikipedia par ligne).
+# Tirés à part (réglage AFRICA_SHARE) pour corriger le biais européen des autres listes.
+Afrique du Sud
+Algérie
+Angola
+Bénin
+Botswana
+Burkina Faso
+Burundi
+Cameroun
+Cap-Vert
+Centrafrique
+République du Congo
+République démocratique du Congo
+Côte d'Ivoire
+Djibouti
+Égypte
+Érythrée
+Eswatini
+Éthiopie
+Gabon
+Gambie
+Ghana
+Guinée
+Guinée-Bissau
+Guinée équatoriale
+Kenya
+Lesotho
+Liberia
+Libye
+Madagascar
+Malawi
+Mali
+Maroc
+Mauritanie
+Mozambique
+Namibie
+Niger
+Nigeria
+Ouganda
+Rwanda
+Sao Tomé-et-Principe
+Sénégal
+Seychelles
+Sierra Leone
+Somalie
+Soudan
+Soudan du Sud
+Tanzanie
+Tchad
+Togo
+Tunisie
+Zambie
+Zimbabwe
+Sahara occidental
+Somaliland
+La Réunion
+Mayotte
+Le Caire
+Alexandrie
+Louxor
+Assouan
+Gizeh
+Khartoum
+Omdurman
+Addis-Abeba
+Asmara
+Djibouti (ville)
+Mogadiscio
+Nairobi
+Mombasa
+Kampala
+Kigali
+Bujumbura
+Dar es Salaam
+Dodoma
+Lusaka
+Harare
+Bulawayo
+Maputo
+Lilongwe
+Windhoek
+Gaborone
+Johannesbourg
+Le Cap
+Durban
+Pretoria
+Bloemfontein
+Kinshasa
+Lubumbashi
+Brazzaville
+Pointe-Noire (Congo)
+Libreville
+Yaoundé
+Douala
+Bangui
+N'Djaména
+Lagos
+Abuja
+Ibadan
+Accra
+Kumasi
+Lomé
+Cotonou
+Porto-Novo
+Abidjan
+Yamoussoukro
+Ouagadougou
+Bobo-Dioulasso
+Bamako
+Tombouctou
+Djenné
+Niamey
+Agadez
+Dakar
+Saint-Louis (Sénégal)
+Nouakchott
+Conakry
+Freetown
+Monrovia
+Banjul
+Bissau
+Praia
+Luanda
+Antananarivo
+Tripoli (Libye)
+Benghazi
+Tunis
+Carthage
+Kairouan
+Sfax
+Alger
+Oran
+Constantine (Algérie)
+Tamanrasset
+Ghardaïa
+Rabat
+Casablanca
+Marrakech
+Fès
+Tanger
+Meknès
+Essaouira
+Agadir
+Ouarzazate
+Chefchaouen
+Lalibela
+Axoum
+Gondar
+Harar
+Kilwa Kisiwani
+Stone Town
+Zanzibar (ville)
+Ifé
+Benin City
+Abomey
+Koumbi Saleh
+Pyramides de Gizeh
+Grand Sphinx de Gizeh
+Pyramide de Khéops
+Vallée des Rois
+Temple de Karnak
+Temple de Louxor
+Abou Simbel
+Temple d'Edfou
+Temple de Kôm Ombo
+Deir el-Bahari
+Saqqarah
+Thèbes (Égypte)
+Memphis (Égypte)
+Phare d'Alexandrie
+Bibliothèque d'Alexandrie
+Mosquée al-Azhar
+Mosquée Hassan-II
+Koutoubia
+Médina de Fès
+Thugga
+Amphithéâtre d'El Jem
+Site archéologique de Carthage
+Médina de Tunis
+Djémila
+Timgad
+Tipasa
+Casbah d'Alger
+Notre-Dame d'Afrique
+Leptis Magna
+Sabratha
+Cyrène
+Grand Zimbabwe
+Mapungubwe
+Fasil Ghebbi
+Grande Mosquée de Djenné
+Mosquée Djingareyber
+Falaises de Bandiagara
+Tombeau des Askia
+Palais royaux d'Abomey
+Mosquée de Touba
+Île de Gorée
+Maison des esclaves
+Monument de la Renaissance africaine
+Basilique Notre-Dame de la Paix de Yamoussoukro
+Robben Island
+Fort Jesus
+Parc national du Serengeti
+Cratère du Ngorongoro
+Parc national Kruger
+Parc national des Virunga
+Delta de l'Okavango
+Parc national de Chobe
+Réserve de Masai Mara
+Parc national d'Amboseli
+Tsingy de Bemaraha
+Allée des baobabs
+Nil
+Nil Blanc
+Nil Bleu
+Congo (fleuve)
+Niger (fleuve)
+Zambèze
+Orange (fleuve)
+Sénégal (fleuve)
+Okavango
+Chutes Victoria
+Lac Victoria
+Lac Tanganyika
+Lac Malawi
+Lac Tchad
+Lac Turkana
+Lac Nasser
+Lac Rose
+Lac Kivu
+Lac Albert
+Rift est-africain
+Kilimandjaro
+Mont Kenya
+Mont Cameroun
+Mont Stanley
+Rwenzori
+Haut Atlas
+Hoggar
+Tassili n'Ajjer
+Tibesti
+Montagne de la Table
+Piton de la Fournaise
+Nyiragongo
+Ol Doinyo Lengai
+Erta Ale
+Sahara
+Sahel
+Namib
+Désert du Namib
+Désert de Libye
+Désert de Nubie
+Karoo
+Savane
+Corne de l'Afrique
+Cap de Bonne-Espérance
+Cap Vert
+Golfe de Guinée
+Détroit de Gibraltar
+Canal de Suez
+Delta du Nil
+Bassin du Congo
+Île Maurice
+Îles Canaries
+Royaume de Koush
+Royaume d'Aksoum
+Empire du Ghana
+Empire du Mali
+Empire songhaï
+Royaume du Kongo
+Royaume du Dahomey
+Royaume du Bénin
+Empire ashanti
+Empire du Monomotapa
+Royaume du Rwanda
+Royaume du Buganda
+Empire zoulou
+Empire éthiopien
+Culture swahilie
+Mansa Moussa
+Soundiata Keïta
+Askia Mohammed
+Chaka Zoulou
+Ménélik II
+Haïlé Sélassié Ier
+Kwame Nkrumah
+Patrice Lumumba
+Nelson Mandela
+Thomas Sankara
+Léopold Sédar Senghor
+Julius Nyerere
+Jomo Kenyatta
+Amílcar Cabral
+Ahmed Sékou Touré
+Félix Houphouët-Boigny
+Mobutu Sese Seko
+Idi Amin Dada
+Gamal Abdel Nasser
+Anouar el-Sadate
+Habib Bourguiba
+Houari Boumédiène
+Mouammar Kadhafi
+Cléopâtre VII
+Ramsès II
+Toutânkhamon
+Hatchepsout
+Akhenaton
+Néfertiti
+Hannibal Barca
+Didon
+Jugurtha
+Massinissa
+Augustin d'Hippone
+Ibn Battûta
+Ibn Khaldoun
+Traite négrière
+Traite arabo-musulmane
+Conférence de Berlin
+Partage de l'Afrique
+Guerre d'Algérie
+Guerre du Rif
+Bataille d'Isandhlwana
+Bataille d'Adoua
+Apartheid
+Génocide des Tutsi au Rwanda
+Guerre civile du Biafra
+Décolonisation de l'Afrique
+Panafricanisme
+Union africaine
+Organisation de l'unité africaine
+Communauté économique des États de l'Afrique de l'Ouest
+Françafrique
+Négritude
+Égypte antique
+Nubie
+Numidie
+Royaume de Kerma
+Royaume de Méroé
+Sultanat de Zanzibar
+Sultanat d'Adal
+Califat de Sokoto
+Empire toucouleur
+Almoravides
+Almohades
+Fatimides
+Mamelouks
+Art africain
+Art dogon
+Art yoruba
+Bronzes du Bénin
+Sculpture sur bois
+Kente
+Wax (tissu)
+Djembé
+Balafon
+Griot
+Afrobeat
+Mbalax
+Rumba congolaise
+Makossa
+Coupé-décalé
+Gnawa
+Raï
+Fela Kuti
+Youssou N'Dour
+Miriam Makeba
+Cesária Évora
+Manu Dibango
+Angélique Kidjo
+Oum Kalthoum
+Chinua Achebe
+Wole Soyinka
+Chimamanda Ngozi Adichie
+Naguib Mahfouz
+Mongo Beti
+Cheikh Anta Diop
+Ousmane Sembène
+Souleymane Cissé
+Nollywood
+FESPACO
+Vaudou
+Religion yoruba
+Candomblé
+Langues bantoues
+Swahili
+Amharique
+Haoussa
+Yoruba (langue)
+Peul
+Berbères
+Touareg
+Massaï
+Zoulous
+Himbas
+Dogons
+Peuls
+Bambaras
+Mandingues
+Pygmées
+Khoïsan
+Somalis
+Oromos
+Tigréens
+Kikuyus
+Ibos
+Yorubas
+Haoussas
+Fang (peuple)
+Kabyles
+Église orthodoxe éthiopienne
+Islam en Afrique
+Tijaniyya
+Mouridisme
+Injera
+Couscous
+Tajine
+Mafé
+Attiéké
+Fufu
+Poulet yassa
+Ugali
+Bissap
+Thé à la menthe
+Harissa
+Rooibos
+Marula
+Baobab
+Cacao
+Karité
+Arganier
+Igname
+Manioc
+Sorgho
+Mil (céréale)
+Éléphant d'Afrique
+Lion
+Girafe
+Zèbre
+Rhinocéros blanc
+Rhinocéros noir
+Hippopotame
+Guépard
+Léopard
+Gorille des montagnes
+Chimpanzé
+Bonobo
+Okapi
+Mandrill
+Lémuriens
+Aye-aye
+Caméléon
+Suricate
+Phacochère
+Gnou
+Impala
+Oryx
+Fennec
+Dromadaire
+Autruche d'Afrique
+Marabout d'Afrique
+Flamant rose
+Crocodile du Nil
+Mamba noir
+Tsé-tsé
+Anophèle
+Paludisme
+Maladie du sommeil
+Virus Ebola
+Sida en Afrique
+Désertification
+Mer d'Aral
+Union des Comores
+Maurice (pays)
+Zanzibar (archipel)
+Gao (Mali)
+Touba (Sénégal)
+Port-Louis (Maurice)
+Philae
+Abydos (Égypte)
+Medersa Bou Inania de Fès
+Volubilis (ville)
+Château d'Elmina
+Limpopo (fleuve)
+Volta (fleuve)
+Drakensberg (montagne)
+Chaîne de l'Atlas
+Dépression de Danakil
+Désert du Kalahari
+Nok
+Deuxième guerre du Congo
+Kora
+Wolofs
+Amharas
+Fossa (animal)
+Maladie à virus Ebola
+Grande Muraille verte (Afrique)

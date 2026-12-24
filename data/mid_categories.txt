@@ -1,0 +1,136 @@
+# Catégories fr.wikipedia explorées pour le pool « intermédiaire » (une par ligne ; # = commentaire).
+# Modifie cette liste puis lance :  python midpool.py   pour régénérer data/mid_pool.json (plusieurs minutes).
+
+# Politique
+Idéologie politique
+Régime politique
+Institution politique
+Droit constitutionnel
+Relations internationales
+Organisation internationale
+Gouvernement
+Élection
+Mouvement social
+Syndicalisme
+Diplomatie
+
+# Histoire
+Guerre
+Bataille
+Histoire militaire
+Traité
+Révolution
+Empire
+Dynastie
+Histoire antique
+Histoire médiévale
+Colonisation
+Civilisation
+Histoire de France
+Histoire de l'Europe
+Histoire de l'Asie
+Histoire de l'Afrique
+Histoire des Amériques
+Monarchie
+République
+
+# Arts et culture
+Mouvement artistique
+Peinture
+Sculpture
+Architecture
+Style architectural
+Courant littéraire
+Instrument de musique
+Musée
+Monument
+Œuvre d'art
+Peintre
+Sculpteur
+Architecte
+Poète
+Compositeur
+Philosophe
+Écrivain
+Genre littéraire
+Danse
+Théâtre
+Cinéma
+
+# Monuments du monde
+Patrimoine mondial
+Monument par pays
+Monument par pays
+Monument par pays
+Monument par pays
+Château
+Cathédrale
+Abbaye
+Temple
+Mosquée
+Palais
+Pont
+Fortification
+Mausolée
+Monument mégalithique
+Pyramide
+Phare
+Enceinte fortifiée
+
+# Religion
+Religion
+Mouvement religieux
+Ordre religieux
+Fête religieuse
+Mythologie
+Lieu de culte
+Théologie
+Christianisme
+Islam
+Bouddhisme
+Hindouisme
+Judaïsme
+
+# Géographie
+Géographie physique
+Région historique de France
+Province historique
+Île
+Montagne
+Fleuve
+Lac
+Capitale
+Désert
+Océan
+Détroit
+Péninsule
+Géographie de la France
+Géographie de l'Europe
+Géographie de l'Asie
+Géographie de l'Afrique
+Géographie de l'Amérique
+Parc national
+Site archéologique
+
+# Sciences
+Physique
+Chimie
+Biologie
+Astronomie
+Mathématiques
+Géologie
+Médecine
+Histoire des sciences
+Invention
+Technologie
+Écologie
+
+# Nature
+Plante
+Arbre
+Mammifère
+Oiseau
+Poisson
+Insecte
+Écosystème
+Champignon

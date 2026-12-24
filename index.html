@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wikiguessr</title>
+<style>
+  :root { --bg:#fff; --page:#f8f9fa; --ink:#202122; --muted:#54595d; --line:#c8ccd1; --line2:#a2a9b1; --block:#dde1e6; --card:#fff; --soft:#eaecf0;
+          --link:#0645ad; --visited:#0b0080; --btn:#3366cc; --btnink:#fff; --btnhov:#447ff5; --good:#14866d;
+          --ok-bg:#e9f7f1; --ok-bd:#a9d9c7; --ok-ink:#0b5a46; --err-bg:#fdeeec; --err-bd:#e8aea8; --err-ink:#a32621; --bad:#d33;
+          --info-hd:#cedff2; --info-bg:#f8f9fa; --sea:#eaf3fb; --land:#e4e1d6; --hover:#ffe99a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101418; --page:#1b1f23; --ink:#eaecf0; --muted:#a2a9b1; --line:#3a3f45; --line2:#54595d; --block:#2e343b; --card:#101418; --soft:#202528;
+            --link:#6b9eff; --visited:#a98bff; --btn:#6b9eff; --btnink:#101418; --btnhov:#88b0ff; --good:#2fb99a;
+            --ok-bg:#12302a; --ok-bd:#2f6f5f; --ok-ink:#a4e8d3; --err-bg:#331a19; --err-bd:#86463f; --err-ink:#ffb8ae; --bad:#ff6e5d;
+            --info-hd:#263a58; --info-bg:#1b2026; --sea:#14202b; --land:#3b3f45; --hover:#6a5d1e; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--page); color:var(--ink); font:15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a, .lnk { color:var(--link); }
+  button { font:14px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; padding:7px 12px; border-radius:2px; border:1px solid var(--line2); background:var(--page); color:var(--ink); cursor:pointer; }
+  button:hover { background:var(--soft); }
+  button.primary { background:var(--btn); color:var(--btnink); border-color:var(--btn); font-weight:600; }
+  button.primary:hover { background:var(--btnhov); border-color:var(--btnhov); }
+  button:disabled { opacity:.5; cursor:default; }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--btn); outline-offset:1px; }
+  /* ---- header ---- */
+  header { background:var(--bg); border-bottom:1px solid var(--line); position:sticky; top:var(--hoff,0px); z-index:50; }
+  body.nodock header { position:static; }
+  .hin { max-width:1100px; margin:0 auto; padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; flex:none; }
+  .brand svg { width:44px; height:44px; flex:none; }
+  .brand h1 { margin:0; font:400 28px/1.1 "Linux Libertine", Georgia, Times, serif; letter-spacing:.2px; }
+  .brand small { display:block; margin-top:2px; font:12px/1.3 system-ui, sans-serif; color:var(--muted); }
+  .search { flex:1 1 280px; max-width:560px; margin-left:auto; }
+  #form { display:flex; }
+  input[type=text] { flex:1; min-width:0; font:15px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; padding:7px 10px; border:1px solid var(--line2); border-right:0; border-radius:2px 0 0 2px; background:var(--bg); color:var(--ink); }
+  input[type=text]::placeholder { color:var(--muted); }
+  input[type=text]:disabled { background:var(--soft); }
+  #form button { border-radius:0 2px 2px 0; padding:0 12px; display:grid; place-items:center; }
+  #form button svg { width:18px; height:18px; }
+  /* ---- tab row ---- */
+  .tabrow .in { max-width:1100px; margin:0 auto; padding:14px 16px 0 calc(16px + 216px + 20px); display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; }
+  .tabs { display:flex; gap:2px; }
+  .tabs button { border:1px solid transparent; border-bottom:0; background:none; color:var(--link); padding:8px 14px; border-radius:2px 2px 0 0; position:relative; top:1px; }
+  .tabs button:hover { background:var(--soft); }
+  .tabs button[aria-selected=true] { background:var(--bg); border-color:var(--line); color:var(--ink); font-weight:600; cursor:default; }
+  .tools { display:flex; align-items:center; gap:4px; padding-bottom:6px; color:var(--muted); }
+  .tools button { background:none; border:0; padding:2px 4px; color:var(--link); }
+  .tools button:hover { background:none; text-decoration:underline; }
+  .tools button:disabled { color:var(--muted); text-decoration:none; }
+  /* ---- page grid ---- */
+  main.wrap { max-width:1100px; margin:0 auto; padding:0 16px 40px; display:grid; grid-template-columns:216px minmax(0,1fr); gap:0 20px; align-items:start; }
+  .content { background:var(--bg); border:1px solid var(--line); padding:18px 24px 24px; min-height:260px; display:flow-root; }
+  aside { order:-1; position:sticky; top:calc(var(--hh,0px) + var(--hoff,0px) + 12px); padding-top:2px; font-size:13px; max-height:calc(100vh - var(--hh,0px) - var(--hoff,0px) - 24px); overflow:auto; }
+  .portlet { margin:0 0 18px; }
+  h2.sec { font:12px/1.4 system-ui, sans-serif; color:var(--muted); margin:0 0 6px; padding-bottom:3px; border-bottom:1px solid var(--line); }
+  .portlet ul { list-style:none; margin:0; padding:0; }
+  .portlet li a { display:block; padding:2px 0; text-decoration:none; }
+  .portlet li a:hover { text-decoration:underline; }
+  .stats { display:flex; flex-wrap:wrap; gap:2px 12px; margin:0 0 8px; color:var(--muted); font-size:12.5px; }
+  .stats b { color:var(--ink); font-variant-numeric:tabular-nums; }
+  @media (max-width: 860px) {
+    main.wrap { grid-template-columns:1fr; gap:14px; }
+    aside { order:2; position:static; max-height:none; }
+    .tabrow .in { padding-left:16px; }
+    .content { padding:14px 14px 20px; }
+  }
+  /* ---- notices ---- */
+  .notice { margin:0 0 14px; padding:8px 12px; border:1px solid var(--err-bd); background:var(--err-bg); color:var(--err-ink); border-radius:2px; font-size:14px; }
+  .notice:empty { display:none; }
+  .notice.good { border-color:var(--ok-bd); background:var(--ok-bg); color:var(--ok-ink); }
+  /* ---- article look ---- */
+  .sitesub { font:13px/1.4 system-ui, sans-serif; color:var(--muted); margin:0 0 14px; }
+  h1.fh { margin:0 0 2px; padding-bottom:2px; border-bottom:1px solid var(--line); font:400 1.8em/1.3 "Linux Libertine", Georgia, Times, serif; }
+  h2.art { margin:1.2em 0 .5em; padding-bottom:2px; border-bottom:1px solid var(--line); font:400 1.5em/1.3 "Linux Libertine", Georgia, Times, serif; }
+  #text { white-space:pre-wrap; font:clamp(14px, 0.4vw + 12px, 16px)/1.8 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; padding:0 0 8px; }
+  .pgap { display:block; height:.9em; }   /* paragraph spacing: a newline in the plain text becomes a real vertical gap */
+  .brk { display:block; height:auto; margin:.2em 0 0; border-top:1px solid var(--line); }
+  .brk::after { content:"Depuis Wikiguessr, l’encyclopédie libre"; display:block; margin:.45em 0 1em; font:13px/1.4 system-ui, sans-serif; color:var(--muted); white-space:normal; }
+  .w { display:inline-block; vertical-align:baseline; border-radius:2px; height:1.05em; line-height:1.05em; text-align:center;
+       background:var(--block); overflow:hidden; font:600 12px/1.05em system-ui, sans-serif; position:relative; top:.12em; margin:0 1px; }
+  .w.hint { color:#202122; overflow:visible; padding:0 .45em; white-space:nowrap; }
+  .w.rev { background:none; height:auto; line-height:inherit; font:inherit; overflow:visible; top:0; margin:0; border-radius:0; color:var(--link); }
+  .w.rev.miss { color:var(--muted); text-decoration:underline dotted var(--line2); text-underline-offset:3px; }   /* shown at the end, never found by the player */
+  .w.ttl { font-size:1.9em; margin:0 2px; }
+  .w.rev.ttl { font:400 1.9em/1.3 "Linux Libertine", Georgia, Times, serif; color:var(--ink); }
+  .w.pulse { animation:pulse 2.2s ease-out; }
+  @keyframes pulse { 0%, 60% { outline:2px solid var(--btn); outline-offset:1px; } 100% { outline:2px solid transparent; outline-offset:1px; } }
+  .w.hl { background:#ffd23f !important; color:#202122 !important; border-radius:2px; outline:2px solid #e8590c; outline-offset:1px; box-shadow:0 0 0 5px rgba(232,89,12,.28); position:relative; z-index:1; }
+  #hist li.hl { background:var(--soft); box-shadow:inset 3px 0 0 #e8590c; }
+  .w.flash { animation:flash 1.2s ease-out; }
+  .w.end { background:none; color:var(--err-ink); height:auto; overflow:visible; top:0; font:inherit; }
+  @keyframes flash { from { background:var(--good); color:#fff; } to { background:transparent; } }
+  #tip, #ftip { display:none; position:fixed; z-index:60; pointer-events:none; background:var(--ink); color:var(--bg); font:600 12px system-ui, sans-serif; padding:3px 7px; border-radius:2px; white-space:nowrap; }
+  #hist, #fhist { list-style:none; margin:0; padding:0; }
+  #hist li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 4px; cursor:pointer; font-size:13.5px; }
+  #hist li + li, #fhist li + li { border-top:1px solid var(--line); }
+  #hist li:hover { background:var(--soft); }
+  #hist .l, #hist .r { display:flex; align-items:center; min-width:0; }
+  #hist .l { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #hist .r { gap:6px; flex:none; }
+  #hist .n { color:var(--muted); font-size:12px; }
+  .pips { display:inline-flex; flex-wrap:wrap; gap:3px; justify-content:flex-end; max-width:70px; }
+  .pip { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .dot { display:inline-block; flex:none; width:9px; height:9px; border-radius:50%; margin-right:7px; }
+  /* result boxes that fade away on their own: #win (Articles) and #fmsg at the end of a Flags round, see autoHide() */
+  #win, .autofade { max-height:260px; overflow:hidden; transition:opacity .5s ease, max-height .5s ease, padding .5s ease, margin .5s ease, border-width .5s ease; }
+  #win { display:none; margin:0 0 16px; padding:12px 16px; text-align:center; border:1px solid var(--line); border-radius:2px; background:var(--soft); }
+  #win.won { background:var(--ok-bg); border-color:var(--ok-bd); color:var(--ok-ink); }
+  #win.lost { background:var(--soft); border-color:var(--line); color:var(--ink); }
+  #win.fade, .autofade.fade { opacity:0; max-height:0; padding-top:0; padding-bottom:0; margin-top:0; margin-bottom:0; border-top-width:0; border-bottom-width:0; }
+  #after { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 12px; }
+  #after button { padding:5px 9px; font-size:12.5px; }
+  #win h2 { margin:0 0 4px; font:400 22px/1.2 "Linux Libertine", Georgia, Times, serif; color:var(--ink); }
+  #win .btns { display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap; }
+  #text .gallery { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; white-space:normal; }
+  #text .gallery img { height:92px; width:138px; object-fit:cover; border-radius:2px; border:1px solid var(--line); cursor:zoom-in; background:var(--soft); }
+  #text .gallery img.flag { width:138px; height:92px; object-fit:contain; padding:6px; box-sizing:border-box; }
+  /* photo preview: a reserved panel under the "Depuis Wikiguessr" line, so it never covers the thumbnails and the text never jumps */
+  #preview { display:flex; align-items:center; gap:14px; height:216px; margin:0 0 14px; padding:8px; border:1px dashed var(--line2); border-radius:2px; background:var(--soft); white-space:normal; }
+  #preview img { display:none; max-height:198px; max-width:62%; object-fit:contain; border-radius:2px; }
+  #preview.on img { display:block; }
+  #preview p { margin:0; font:13px/1.4 system-ui, sans-serif; color:var(--muted); }
+  #preview.on p { color:var(--ink); }
+  #text .gallery img { outline-offset:1px; }
+  #text .gallery img.cur { outline:2px solid var(--btn); }
+  @media (max-width: 600px) { #preview { flex-direction:column; justify-content:center; height:206px; gap:6px; text-align:center; } #preview img { max-width:100%; max-height:150px; } }
+  dialog { border:1px solid var(--line2); border-radius:2px; padding:20px 24px 16px; max-width:460px; width:calc(100% - 32px); background:var(--bg); color:var(--ink); box-shadow:none; }
+  dialog::backdrop { background:rgba(0,0,0,.4); }
+  dialog h2 { margin:0 0 10px; padding-bottom:3px; border-bottom:1px solid var(--line); font:400 1.6em/1.3 "Linux Libertine", Georgia, Times, serif; }
+  dialog p, dialog li { font-size:14px; line-height:1.55; }
+  dialog ul { padding-left:18px; margin:8px 0 16px; }
+  .key { display:inline-flex; gap:3px; vertical-align:middle; }
+  .key i { width:11px; height:11px; border-radius:50%; display:inline-block; }
+  #debug { margin-top:30px; font:13px/1.5 system-ui, sans-serif; border-top:1px dashed var(--line); padding-top:12px; }
+  #debug summary { cursor:pointer; font-weight:600; color:var(--muted); }
+  #debug pre { white-space:pre-wrap; font:13px/1.5 Georgia, serif; margin:8px 0 0; }
+  /* ---- flags mode: an article about a flag ---- */
+  .fstep { margin:0 0 10px; font-size:13px; color:var(--muted); }
+  .dots { display:inline-flex; gap:5px; vertical-align:middle; margin-right:8px; }
+  .dots i { width:9px; height:9px; border-radius:50%; background:var(--line); display:block; }
+  .dots i.on { background:var(--btn); }
+  .dots i.done { background:var(--good); }
+  .ph { display:inline-block; width:150px; max-width:100%; height:.85em; background:var(--block); border-radius:2px; vertical-align:baseline; }
+  td .ph, th .ph { width:100%; }
+  h1.fh .ph { width:170px; height:.7em; }
+  .infobox { float:right; clear:right; width:220px; margin:2px 0 14px 20px; border:1px solid var(--line2); background:var(--info-bg); font-size:12.5px; line-height:1.45; }
+  .infobox .cap { margin:0; padding:6px 8px; background:var(--info-hd); text-align:center; font-weight:700; font-size:14px; }
+  .infobox .flagrow { padding:10px 8px; text-align:center; }
+  .flagbtn { display:inline-block; padding:0; margin:0; border:0; background:none; cursor:zoom-in; line-height:0; max-width:100%; }
+  .flagbtn:focus-visible { outline:2px solid var(--btn); outline-offset:2px; }
+  .flagbtn[hidden] { display:none; }
+  .hfigs { display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px 14px; margin:-2px 0 14px; padding:10px 12px; background:var(--info-bg); border:1px solid var(--line); }
+  .hfigs figure { margin:0; flex:0 1 150px; min-width:110px; }
+  .hfigs button { display:flex; align-items:center; justify-content:center; width:100%; height:92px; padding:0; margin:0; border:0; background:none; cursor:zoom-in; }
+  .hfigs button:hover { background:none; }
+  .hfigs button:focus-visible { outline:2px solid var(--btn); outline-offset:2px; }
+  .hfigs img { max-height:92px; max-width:100%; width:auto; object-fit:contain; border:1px solid var(--line); background:var(--soft); }
+  .hfigs figcaption { margin-top:5px; font-size:12px; line-height:1.4; color:var(--muted); }
+  @media (max-width: 600px) { .hfigs figure { flex-basis:calc(50% - 7px); } }
+  #fzdlg { max-width:none; width:min(96vw, 1100px); padding:0; overflow:hidden; }
+  #fzdlg .bar { display:flex; align-items:center; gap:8px; padding:6px 8px 6px 14px; background:var(--info-hd); border-bottom:1px solid var(--line2); font:700 14px system-ui, sans-serif; }
+  #fzdlg .bar span { flex:1; }
+  #fzdlg .bar button { font:inherit; padding:2px 9px; cursor:pointer; }
+  #fzv { height:min(76vh, 720px); display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--soft); touch-action:none; user-select:none; -webkit-user-select:none; cursor:zoom-in; }
+  #fzv.z { cursor:grab; }
+  #fzimg { max-width:100%; max-height:100%; object-fit:contain; transform-origin:50% 50%; -webkit-user-drag:none; }
+  #fzdlg .hint { margin:0; padding:5px 12px; font-size:12px; color:var(--muted); border-top:1px solid var(--line); }
+  @media (max-width: 600px) { #fzdlg { width:100vw; height:100dvh; max-height:100dvh; border:0; } #fzv { height:calc(100dvh - 78px); } }
+  #tzdlg { max-width:none; width:min(96vw, 1100px); padding:0; overflow:hidden; }
+  #tzdlg .bar { display:flex; align-items:center; gap:8px; padding:6px 8px 6px 14px; background:var(--info-hd); border-bottom:1px solid var(--line2); font:700 14px system-ui, sans-serif; }
+  #tzdlg .bar span { flex:1; }
+  #tzdlg .bar button { font:inherit; padding:2px 9px; cursor:pointer; }
+  #tzv { height:min(76vh, 720px); display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--soft); touch-action:none; user-select:none; -webkit-user-select:none; cursor:zoom-in; }
+  #tzv.z { cursor:grab; }
+  #tzimg { max-width:100%; max-height:100%; object-fit:contain; transform-origin:50% 50%; -webkit-user-drag:none; }
+  #tzdlg .hint { margin:0; padding:5px 12px; font-size:12px; color:var(--muted); border-top:1px solid var(--line); }
+  @media (max-width: 600px) { #tzdlg { width:100vw; height:100dvh; max-height:100dvh; border:0; } #tzv { height:calc(100dvh - 78px); } }
+  .tlist + h2.sec { margin-top:18px; }
+  .tlist { list-style:none; margin:0; padding:0; }
+  .tlist li + li { border-top:1px solid var(--line); }
+  .tlist li { padding:4px 4px; font-size:13px; color:var(--ink); display:flex; align-items:center; gap:7px; cursor:default; }
+  .tlist li.none { color:var(--muted); }
+  .tlist .hd { flex:none; width:10px; height:10px; border-radius:50%; background:var(--line2); display:inline-block; }
+  .tlist .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tlist li.clk .nm { font-style:italic; }
+  .tlist .km { flex:none; white-space:nowrap; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  .tlist .ar { flex:none; width:1.1em; text-align:center; font-size:14px; }
+  .stats .tries.last { color:var(--bad); }
+  /* Tableaux: the painting sits in a side card like the flag infobox (sticky on desktop, compact image + facts on narrow screens) */
+  .tgrid { display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:0 22px; align-items:start; margin-top:8px; }
+  .tgrid .tmain { grid-column:1; grid-row:1; min-width:0; }
+  .tcard.infobox { grid-column:2; grid-row:1; float:none; width:auto; margin:2px 0 14px; position:sticky; top:12px; }
+  .tcard .cap { font-family:"Linux Libertine", Georgia, Times, serif; font-weight:400; font-size:17px; line-height:1.3; padding:8px 10px; overflow-wrap:anywhere; }
+  #timg { display:block; margin:0 auto; max-width:100%; max-height:min(52vh, 480px); border:1px solid var(--line); background:var(--soft); min-height:40px; object-fit:contain; }
+  .tcard td .ph, .tcard td em.locked { display:inline-block; }
+  .tcard .flagrow { padding:8px; }
+  @media (max-width: 860px) {
+    .tgrid { grid-template-columns:minmax(0,1fr); }
+    .tgrid .tmain { grid-column:1; grid-row:2; }
+    .tcard.infobox { grid-column:1; grid-row:1; position:static; display:grid; grid-template-columns:min(200px, 42%) 1fr; margin:0 0 12px; }
+    .tcard .cap { grid-column:1 / -1; padding:5px 8px; font-size:15px; text-align:left; }
+    .tcard .flagrow { padding:6px; align-self:center; }
+    #timg { max-height:170px; }
+    .tcard th, .tcard td { padding:4px 6px; font-size:12px; }
+    .tcard th { width:38%; overflow-wrap:normal; }
+  }
+  @media (max-width: 600px) { .tcard.infobox { grid-template-columns:128px 1fr; } #timg { max-height:120px; } }
+  #tload { margin:10px 0; color:var(--muted); }
+  .tries { order:2; white-space:nowrap; font-weight:700; color:var(--ink); } .tries.last { color:var(--bad); }
+  .tcap { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  #tlblocks .tlb { position:relative; font-size:16px; line-height:1; color:var(--ink); cursor:pointer; }
+  #tlblocks .tlb:disabled { cursor:default; opacity:1; }
+  #tlblocks .tlb:disabled:not(.out):not(.right) { opacity:.6; }
+  #tlblocks .tlb.out { opacity:1; background:var(--err-bg); border-color:var(--err-bd); color:var(--err-ink); }
+  #tlblocks .tlb.right { background:var(--good); border-color:var(--good); }
+  .tlt.odd { display:none; }   /* the card narrows the timeline: a label every 100 years */
+  @media (max-width:699px) { .tlt.q { display:none; } .tlt:last-child { display:block; } }
+  #tlticks .tlt:first-child { transform:none; } #tlticks .tlt:last-child { transform:translateX(-100%); }
+  /* the period hint is a plain one-line note under the timeline (its line is always there, so nothing jumps); the country hint sits under the map */
+  #tbmsg.notice { display:flex; min-height:22px; margin:4px 0 10px; padding:0; border:0; background:none; color:var(--ink); }
+  #tbmsg.notice.hint { gap:3px 14px; }
+  #tcmsg { margin:8px 0 0; }
+  #tmap.locked { cursor:default; }
+  #tmap { display:block; width:100%; height:auto; aspect-ratio:960/500; touch-action:none; cursor:crosshair; user-select:none; -webkit-user-select:none; }
+  @media (max-width: 600px) { #tmap { aspect-ratio:auto; height:340px; } }
+  #tactions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:14px 0; }
+  #treveal { margin:0 0 14px; }
+  /* reveal sections: airy text, a comfortable measure (~68 characters), movement > artwork > painter */
+  #treveal p { max-width:68ch; }
+  .tmove { margin:6px 0 32px; padding:20px 24px 14px; border-left:5px solid var(--good); background:var(--soft); }
+  .tmove h2 { font:400 30px/1.25 "Linux Libertine", Georgia, Times, serif; margin:6px 0 16px; border:0; padding:0; }
+  .tmove p { font-size:16px; line-height:1.75; margin:0 0 1.1em; }
+  .twork { margin:0 0 32px; padding:0 4px; } .twork h3 { font:400 24px/1.3 "Linux Libertine", Georgia, Times, serif; margin:6px 0 6px; }
+  .twork p { font-size:15.5px; line-height:1.75; margin:0 0 1.1em; } .twork .tsub { color:var(--muted); margin:0 0 14px; }
+  .twork .afacts { margin:12px 0 18px; row-gap:6px; }
+  .tartist { margin:0 0 12px; padding:22px 4px 6px; border-top:1px solid var(--line); font-size:14.5px; }
+  .tartist h4 { margin:6px 0 10px; font-size:16px; } .tartist p { line-height:1.7; margin:0 0 1em; }
+  .lbl { font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+  #treveal p:has(> a.more) { margin-top:-.2em; }
+  @media (max-width: 600px) {
+    .tmove { padding:14px 14px 8px; margin:16px 0 26px; } .tmove h2 { font-size:26px; margin-bottom:12px; }
+    .tmove p { line-height:1.7; } .twork, .tartist { padding-left:0; padding-right:0; }
+  }
+  a.more { font-weight:600; }
+  #fflag { max-width:100%; max-height:150px; border:1px solid var(--line); background:var(--soft); min-height:40px; }
+  .infobox table { width:100%; border-collapse:collapse; table-layout:fixed; }
+  .infobox th, .infobox td { padding:5px 8px; vertical-align:top; text-align:left; border-top:1px solid var(--line); }
+  .infobox th { width:44%; font-weight:700; background:var(--info-hd); overflow-wrap:anywhere; }
+  .infobox td { overflow-wrap:anywhere; }
+  .locked { color:var(--muted); font-style:italic; }
+  #fmini { display:block; width:100%; height:auto; background:var(--sea); border:1px solid var(--line); }
+  #fmini .mc { fill:var(--land); stroke:var(--bg); stroke-width:.5; }
+  #fmini .mc.ok { fill:var(--good); }
+  #fmini .mmark { fill:none; stroke:var(--bad); stroke-width:3; }
+  @media (max-width: 600px) {   /* compact infobox on phones: flag on the left, facts on the right */
+    .infobox { float:none; width:100%; margin:0 0 12px; display:grid; grid-template-columns:132px 1fr; }
+    .infobox .cap { grid-column:1 / -1; padding:4px 8px; font-size:13px; }
+    .infobox .flagrow { padding:8px 6px; align-self:center; }
+    #fflag { max-height:80px; }
+    .infobox th, .infobox td { padding:4px 6px; font-size:12px; }
+    .infobox th { width:46%; overflow-wrap:normal; }
+    #fintro.stage2 { display:none; }   /* the map caption says the same: bring the map up */
+    .infobox:has(#fmini) { grid-template-columns:1fr; }
+    .infobox:has(#fmini) .flagrow { padding:8px; }
+    .infobox:has(#fmini) #fflag { max-height:110px; }
+  }
+  #factions { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; }
+  #fmapsec { display:none; margin:8px 0 6px; }   /* flow-root: the map takes the column left of the floating infobox */
+  #fsections { clear:both; }
+  @media (max-width: 860px) { #fmapsec { clear:both; } }
+  .mapcap { font-size:13px; color:var(--muted); margin:0 0 4px; }
+  .mapwrap { position:relative; border:1px solid var(--line2); background:var(--sea); }
+  #fmap { display:block; width:100%; height:auto; aspect-ratio:960/500; touch-action:none; cursor:crosshair; user-select:none; -webkit-user-select:none; }
+  @media (max-width: 600px) { #fmap { aspect-ratio:auto; height:340px; } }
+  .fc { fill:var(--land); stroke:#fff; stroke-width:.6; vector-effect:non-scaling-stroke; }
+  @media (prefers-color-scheme: dark) { .fc { stroke:#101418; } }
+  @media (hover:hover) { .fc:hover { fill:var(--hover); } }
+  .fc.bad, .fc.bad:hover { fill:var(--bad); }
+  .fc.ok, .fc.ok:hover { fill:var(--good); }
+  .fmark { fill:transparent; stroke:var(--good); stroke-width:3; vector-effect:non-scaling-stroke; pointer-events:none; }
+  .fmark.tipon { pointer-events:all; }   /* end of round: the capital ring of a micro-state has its own name tooltip */
+  .zoombtns { position:absolute; top:8px; right:8px; display:flex; flex-direction:column; gap:4px; }
+  .zoombtns button { width:30px; height:30px; padding:0; font-size:17px; line-height:1; background:var(--bg); display:grid; place-items:center; }
+  .mhint { margin:6px 0 0; font-size:12.5px; color:var(--muted); }
+  #fnext { margin:14px 0 4px; }
+  /* hints: heat dot + name, then short chips (relation · distance · direction) and the heat word */
+  #fhist li { padding:4px 4px; font-size:13px; color:var(--ink); display:flex; align-items:center; gap:7px; cursor:default; }
+  #fhist li.none { color:var(--muted); }
+  #fhist .hd, .hint .hd { flex:none; width:10px; height:10px; border-radius:50%; background:var(--line2); display:inline-block; }
+  #fhist .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #fhist li.clk .nm { font-style:italic; }
+  #fhist .km { flex:none; white-space:nowrap; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  #fhist .ar { flex:none; width:1.1em; text-align:center; font-size:14px; }
+  .notice.hint { background:var(--soft); border-color:var(--line2); color:var(--ink); display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; }
+  .notice.hint b { font-weight:700; }
+  .notice.hint .chip { white-space:nowrap; }
+  .notice.hint { gap:3px 14px; }
+  .notice.hint .ar { font-size:1.15em; font-weight:700; }
+  .notice.hint .hl { margin-left:auto; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:1px 7px; border-radius:9px; border:1px solid currentColor; }
+  .notice.hint .dupe { font-size:12px; color:var(--muted); }
+  .fc.heat { transition:fill .3s; }
+  .hdot { stroke:#fff; stroke-width:1.5; vector-effect:non-scaling-stroke; pointer-events:none; }
+  h2.art + .sub3 { margin-top:0; }
+  #fsections h3 { font:700 1.1em/1.4 system-ui, sans-serif; margin:1.1em 0 .3em; }
+  #fsections p { margin:.5em 0; }
+  .assist { font-size:12.5px; color:var(--muted); font-style:italic; margin:0 0 8px; }
+  #fdebug { margin-top:24px; font:13px/1.5 system-ui, sans-serif; border-top:1px dashed var(--line); padding-top:10px; }
+  #fdebug summary { cursor:pointer; font-weight:600; color:var(--muted); }
+  /* ---- art modes (Artefacts, Peinture) ---- */
+  .aimg { margin:6px 0 10px; text-align:center; background:var(--soft); border:1px solid var(--line); padding:6px; }
+  .aimg button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+  .aimg button:hover { background:none; }
+  #aimg { max-width:100%; max-height:min(56vh, 520px); object-fit:contain; background:var(--soft); min-height:60px; }
+  #athumbs, .athumbs { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:6px; }
+  #athumbs img, .athumbs img { height:64px; border:1px solid var(--line); cursor:zoom-in; background:var(--soft); }
+  .athumbs { justify-content:flex-start; margin:10px 0; }
+  #aclues { list-style:none; display:flex; flex-wrap:wrap; gap:4px 18px; margin:0 0 10px; padding:0; font-size:14px; }
+  .fc.asel, .fc.asel:hover { fill:#f4c15a; }
+  .amove { margin:10px 0; padding:8px 12px; border-left:4px solid var(--good); background:var(--soft); }
+  .amove p { margin:3px 0 0; font-size:14px; }
+  #amapsec { margin:10px 0 6px; }
+  #amap { display:block; width:100%; height:auto; aspect-ratio:960/500; touch-action:none; cursor:crosshair; user-select:none; -webkit-user-select:none; }
+  @media (max-width: 600px) { #amap { aspect-ratio:auto; height:340px; } }
+  .apin circle:first-child { fill:var(--bad); stroke:#fff; stroke-width:2; }
+  .apin .dot { fill:#fff; }
+  .acirc { fill:rgba(20,134,109,.28); stroke:var(--good); stroke-width:2; vector-effect:non-scaling-stroke; pointer-events:none; }
+  .aline { fill:none; stroke:var(--ink); stroke-width:1.5; stroke-dasharray:4 3; vector-effect:non-scaling-stroke; pointer-events:none; }
+  .apt circle { fill:var(--good); stroke:#fff; stroke-width:2; }
+  .tlwrap { position:relative; padding-top:14px; margin:6px 0 24px; }
+  .tlblocks { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; }
+  .tlb { height:34px; padding:0; border:1px solid var(--line2); background:var(--block); border-radius:2px; }
+  .tlb:hover { background:var(--hover); }
+  .tlb.sel { background:var(--btn); border-color:var(--btn); }
+  .tlb.out { opacity:.35; }
+  .tltruth { position:absolute; top:2px; height:10px; background:var(--good); border-radius:2px; min-width:3px; }
+  .tlticks { position:relative; height:18px; font-size:11.5px; color:var(--muted); }
+  .tlt { position:absolute; top:3px; transform:translateX(-50%); white-space:nowrap; }
+  .tlt::before { content:""; position:absolute; left:50%; top:-3px; height:4px; border-left:1px solid var(--line2); }
+  #aactions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+  #astate { font-size:12.5px; color:var(--muted); }
+  #areveal { margin:12px 0; padding:14px 16px; border:1px solid var(--ok-bd); background:var(--ok-bg); color:var(--ink); border-radius:2px; }
+  .ascore p { margin:2px 0; }
+  .ascore .big { font:400 28px/1.2 "Linux Libertine", Georgia, Times, serif; }
+  .afacts { display:grid; grid-template-columns:max-content 1fr; gap:3px 14px; margin:10px 0; font-size:14px; }
+  .afacts dt { font-weight:700; } .afacts dd { margin:0; overflow-wrap:anywhere; }
+  .alinks { display:flex; gap:18px; flex-wrap:wrap; margin:8px 0 0; font-weight:600; }
+  #arecent { list-style:none; margin:0; padding:0; font-size:13px; }
+  #arecent li { display:flex; gap:8px; padding:3px 0; } #arecent li + li { border-top:1px solid var(--line); }
+  #arecent .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #arecent .km { color:var(--muted); font-variant-numeric:tabular-nums; }
+  #azdlg { max-width:none; width:min(96vw, 1200px); padding:8px; text-align:center; max-height:94vh; overflow:auto; }
+  #azimg { max-width:100%; cursor:zoom-out; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <a class="brand" href="#articles" aria-label="Wikiguessr">
+      <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="22" cy="22" r="19"/><ellipse cx="22" cy="22" rx="8" ry="19"/><path d="M22 3v38M3 22h38M6.5 12.5h31M6.5 31.5h31"/></svg>
+      <div><h1 id="ttl">Wikiguessr</h1><small id="sub">The free encyclopedia you fill in yourself</small></div>
+    </a>
+    <div class="search" id="dock">
+      <form id="form" autocomplete="off" role="search">
+        <input id="word" type="text" placeholder="Proposez un mot…" autofocus enterkeyhint="send" autocapitalize="none" aria-label="Votre essai">
+        <button class="primary" type="submit" aria-label="Deviner" title="Deviner"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12.2 12.2L18 18"/></svg></button>
+      </form>
+    </div>
+  </div>
+</header>
+<div class="tabrow"><div class="in">
+  <div class="tabs" role="tablist" aria-label="Mode de jeu">
+    <button id="tab-articles" role="tab" aria-selected="true" data-mode="articles">Articles</button>
+    <button id="tab-drapeaux" role="tab" aria-selected="false" data-mode="drapeaux">Drapeaux</button>
+    <!-- Artefacts mode: hidden (no tab, no route, see HIDDEN below); to bring it back, restore this tab and empty HIDDEN
+    <button id="tab-artefacts" role="tab" aria-selected="false" data-mode="artefacts">Artefacts</button> -->
+    <button id="tab-tableaux" role="tab" aria-selected="false" data-mode="tableaux">Tableaux</button>
+  </div>
+  <div class="tools">
+    <button id="help" aria-label="Règles">Règles</button><span aria-hidden="true">·</span>
+    <button id="giveup" aria-label="Abandonner" title="Abandonner">Abandonner</button><span aria-hidden="true">·</span>
+    <button id="new" aria-label="Nouvel article" title="Nouvel article">Nouveau</button>
+  </div>
+</div></div>
+<main class="wrap" id="mode-articles">
+  <section class="content">
+    <div id="msg" class="notice" role="status" aria-live="polite"></div>
+    <div id="win"></div>
+    <div id="text">Chargement…</div>
+    <details id="debug" hidden><summary>Debug · réponse</summary><div id="dbg-meta"></div><pre id="dbg-text"></pre></details>
+  </section>
+  <aside>
+    <div class="portlet">
+      <h2 class="sec">Vos essais</h2>
+      <div class="stats"><span><b id="count">0</b> essais</span><span><b id="found">0</b>/<b id="total">0</b> mots</span></div>
+      <ul id="hist"></ul>
+    </div>
+  </aside>
+</main>
+<main class="wrap" id="mode-flags" hidden>
+  <section class="content">
+    <div class="fstep" id="fstep"></div>
+    <div id="fmsg" class="notice" role="status" aria-live="polite"></div>
+    <h1 class="fh">Drapeau de <span id="fname"></span></h1>
+    <div class="sitesub">Depuis Wikiguessr, l’encyclopédie libre</div>
+    <div class="infobox">
+      <p class="cap">Drapeau</p>
+      <div class="flagrow"><button type="button" id="fzoom" class="flagbtn" aria-label="Agrandir le drapeau" title="Agrandir le drapeau" hidden><img id="fflag" alt="Drapeau à deviner"></button></div>
+      <table><tbody>
+        <tr><th scope="row">Pays</th><td id="i-pays"></td></tr>
+        <tr><th scope="row">Capitale</th><td id="i-cap"></td></tr>
+        <tr><th scope="row">Localisation</th><td id="i-loc"></td></tr>
+      </tbody></table>
+    </div>
+    <p id="fintro"></p>
+    <div id="factions">
+      <button id="fpass" type="button">Je passe</button>
+      <button id="freveal" type="button">Révéler</button>
+    </div>
+    <section id="fmapsec">
+      <div class="mapcap">Carte de localisation : cliquez sur le pays</div>
+      <div class="mapwrap">
+        <svg id="fmap" viewBox="0 0 960 500" role="img" aria-label="Carte du monde : cliquez sur le pays"><g id="fgz"></g></svg>
+        <div class="zoombtns">
+          <button id="fzin" type="button" aria-label="Zoom avant">+</button>
+          <button id="fzout" type="button" aria-label="Zoom arrière">−</button>
+          <button id="fzreset" type="button" aria-label="Réinitialiser la vue" title="Réinitialiser">⤢</button>
+        </div>
+      </div>
+      <p class="mhint">Molette ou pincement pour zoomer, glissez pour déplacer. Les micro-États demandent un bon zoom.</p>
+    </section>
+    <div id="fsections" hidden>
+      <p class="assist" id="fassist" hidden>Manche réussie avec de l’aide : le nom a été révélé à l’étape 1.</p>
+      <h2 class="art">Symbolique</h2>
+      <div id="fsymtext"></div>
+      <h2 class="art">Histoire du drapeau</h2>
+      <div id="fhisto"></div>
+      <h2 class="art">Sémiologie : ce que disent les couleurs et les motifs</h2>
+      <div id="fsemio"></div>
+    </div>
+    <button id="fnext" class="primary" type="button" hidden>Drapeau suivant</button>
+    <details id="fdebug" hidden><summary>Debug · réponse</summary><pre id="fdbg"></pre></details>
+  </section>
+  <aside>
+    <div class="portlet">
+      <h2 class="sec">Cette session</h2>
+      <div class="stats"><span>manche <b id="fround">1</b></span><span>série <b id="fstreak">0</b></span><span><b id="fwon">0</b> réussis</span><span>record <b id="fbest">0</b></span><span><b id="fassisted">0</b> avec aide</span></div>
+      <h2 class="sec">Essais ratés</h2>
+      <ul id="fhist"></ul>
+    </div>
+  </aside>
+</main>
+<main class="wrap" id="mode-art" hidden>
+  <section class="content">
+    <div class="fstep" id="astep"></div>
+    <div id="amsg" class="notice" role="status" aria-live="polite"></div>
+    <h1 class="fh" id="atitle">Œuvre à situer</h1>
+    <div class="sitesub">Mode <span id="aname"></span> · depuis Wikiguessr, l’encyclopédie libre</div>
+    <figure class="aimg" style="margin:6px 0 10px">
+      <button type="button" id="aimgbtn" aria-label="Agrandir l’image" title="Agrandir"><img id="aimg" alt="Œuvre à situer" referrerpolicy="no-referrer"></button>
+      <div id="athumbs"></div>
+    </figure>
+    <ul id="aclues"></ul>
+    <section id="amapsec">
+      <div class="mapcap" id="amapcap">1. Où a-t-elle été faite ?</div>
+      <div class="mapwrap">
+        <svg id="amap" viewBox="0 0 960 500" role="img" aria-label="Carte du monde : posez l’épingle"><g id="agz"></g></svg>
+        <div class="zoombtns">
+          <button id="azin" type="button" aria-label="Zoom avant">+</button>
+          <button id="azout" type="button" aria-label="Zoom arrière">−</button>
+          <button id="azreset" type="button" aria-label="Réinitialiser la vue" title="Réinitialiser">⤢</button>
+        </div>
+      </div>
+      <div id="tcmsg" class="notice" role="status" aria-live="polite"></div>
+      <p class="mhint">Molette ou pincement pour zoomer, glissez pour déplacer.</p>
+    </section>
+    <div class="mapcap">2. Quand ? Choisissez un bloc de la frise.</div>
+    <div id="atl"></div>
+    <div id="aactions">
+      <button id="asubmit" class="primary" type="button" disabled>Valider</button>
+      <button id="apass" type="button" disabled>Je passe</button>
+      <span id="astate"></span>
+    </div>
+    <section id="areveal" hidden></section>
+    <button id="anext" class="primary" type="button" hidden>Œuvre suivante</button>
+    <details id="adebug" hidden><summary>Debug · réponse</summary><pre id="adbg"></pre></details>
+  </section>
+  <aside>
+    <div class="portlet">
+      <h2 class="sec">Cette session</h2>
+      <div class="stats"><span><b id="an">0</b> œuvres</span><span>total <b id="asum">0</b></span><span>moyenne <b id="aavg">0</b></span><span>record <b id="abest">0</b></span></div>
+      <h2 class="sec">Dernières œuvres</h2>
+      <ul id="arecent"></ul>
+    </div>
+  </aside>
+</main>
+<main class="wrap" id="mode-tableaux" hidden>
+  <section class="content">
+    <h1 class="fh">Tableau à situer</h1>
+    <div class="sitesub">Pays de l’artiste et période : dans l’ordre de votre choix</div>
+    <div class="tgrid">
+    <div class="infobox tcard" role="complementary" aria-label="Le tableau">
+      <p class="cap" id="tcap">…</p>
+      <div class="flagrow"><button type="button" id="timgbtn" class="flagbtn" aria-label="Agrandir l’image" title="Agrandir"><img id="timg" alt="Tableau à situer" referrerpolicy="no-referrer"></button></div>
+      <table><tbody>
+        <tr><th scope="row">Artiste</th><td id="ti-artist"></td></tr>
+        <tr><th scope="row">Date</th><td id="ti-date"></td></tr>
+        <tr><th scope="row">Pays</th><td id="ti-country"></td></tr>
+        <tr><th scope="row">Lieu</th><td id="ti-loc"></td></tr>
+      </tbody></table>
+    </div>
+    <div class="tmain">
+    <div id="tload" role="status">Chargement du tableau…</div>
+    <div class="mapcap tcap">1. À quelle période a-t-il été peint ? Choisissez un bloc de 50 ans.</div>
+    <div class="tlwrap" style="padding-top:2px;margin:6px 0 0"><div class="tlblocks" id="tlblocks"></div><div class="tlticks" id="tlticks"></div></div>
+    <div id="tbmsg" class="notice" role="status" aria-live="polite"></div>
+    <section id="tmapsec" style="margin:10px 0 6px">
+      <div class="mapcap tcap">2. Dans quel pays l’artiste est-il né ou a-t-il travaillé ? Cliquez sur la carte.</div>
+      <div class="mapwrap">
+        <svg id="tmap" viewBox="0 0 960 500" role="img" aria-label="Carte du monde : cliquez sur un pays"><g id="tgz"></g></svg>
+        <div class="zoombtns">
+          <button id="tzin" type="button" aria-label="Zoom avant">+</button>
+          <button id="tzout" type="button" aria-label="Zoom arrière">−</button>
+          <button id="tzreset" type="button" aria-label="Réinitialiser la vue" title="Réinitialiser">⤢</button>
+        </div>
+      </div>
+      <p class="mhint">Molette ou pincement pour zoomer, glissez pour déplacer.</p>
+    </section>
+    <div id="tactions">
+      <button id="trev" type="button">Révéler</button>
+      <button id="tnext" class="primary" type="button" hidden>Tableau suivant</button>
+    </div>
+    </div>
+    </div>
+    <section id="treveal" hidden></section>
+  </section>
+  <aside>
+    <div class="portlet">
+      <h2 class="sec">Cette manche</h2>
+      <div class="stats"><span>période <b id="tbtries" class="tries"></b></span><span>pays <b id="tctries" class="tries"></b></span></div>
+      <h2 class="sec">Période : essais</h2>
+      <ul id="tlistb" class="tlist"></ul>
+      <h2 class="sec">Pays : essais ratés</h2>
+      <ul id="tlistc" class="tlist"></ul>
+    </div>
+  </aside>
+</main>
+<dialog id="fzdlg" aria-label="Drapeau agrandi">
+  <div class="bar"><span>Drapeau</span><button type="button" id="fzclose" aria-label="Fermer">✕ Fermer</button></div>
+  <div id="fzv"><img id="fzimg" alt="Drapeau à deviner" draggable="false"></div>
+  <p class="hint">Molette, pincement ou double-clic pour zoomer sur un détail · glissez pour déplacer · Échap pour fermer.</p>
+</dialog>
+<dialog id="rules">
+  <h2>Comment jouer</h2>
+  <p>Un article de Wikipédia est caché : chaque mot est un bloc gris. Proposez des mots pour le retrouver, puis devinez le titre.</p>
+  <ul>
+    <li>Un mot présent dans le texte se dévoile partout où il apparaît (accents et pluriels ignorés). Les petits mots vont ensemble : <i>de</i> dévoile aussi <i>du</i>, <i>des</i> et <i>d’</i> ; <i>à</i> dévoile <i>a</i>, <i>au</i> et <i>aux</i> ; <i>le</i> dévoile <i>la</i>, <i>les</i> et <i>l’</i>.</li>
+    <li>Un mot <b>proche</b> d’un mot caché colore ce bloc, de <span class="key"><i style="background:hsl(55,90%,68%)"></i></span> tiède à <span class="key"><i style="background:hsl(0,90%,58%)"></i></span> brûlant. Survolez-le pour voir le pourcentage.</li>
+    <li>Les catégories comptent : <i>métier</i>, <i>pays</i>, <i>animal</i>… colorent leurs exemples.</li>
+    <li>Dans « Vos essais », un point par occurrence : <span class="key"><i style="background:var(--good)"></i></span> trouvé, puis du rouge au jaune pour les proches. Cliquez un essai pour le surligner.</li>
+  </ul>
+  <div style="text-align:right"><button class="primary" onclick="this.closest('dialog').close()">Compris</button></div>
+</dialog>
+<dialog id="rules-flags">
+  <h2>Comment jouer</h2>
+  <p>Un drapeau s’affiche : trouvez le pays, puis placez-le sur la carte.</p>
+  <ul>
+    <li><b>Étape 1</b> : tapez le nom du pays (accents, majuscules et articles ignorés ; une faute de frappe est tolérée pour les noms longs).</li>
+    <li><b>Étape 2</b> : cliquez sur la carte à l’endroit du pays. Molette ou pincement pour zoomer ; les petits États se trouvent en zoomant.</li>
+    <li>Un clic raté vous dit sur quel pays vous êtes tombé, et vous pouvez réessayer.</li>
+    <li>À la fin : capitale et symbolique du drapeau. « Révéler » (ou « Abandonner ») donne la réponse, « Je passe » (ou « Nouveau ») change de drapeau.</li>
+  </ul>
+  <div style="text-align:right"><button class="primary" onclick="this.closest('dialog').close()">Compris</button></div>
+</dialog>
+<dialog id="rules-artefacts">
+  <h2>Artefacts : comment jouer</h2>
+  <p>Une pièce de musée s’affiche (sculpture, céramique, métal, bijou, verre, antiquités…). Où et quand a-t-elle été faite ?</p>
+  <ul>
+    <li><b>Où</b> : cliquez sur la carte pour poser l’épingle. Le musée n’indique souvent qu’une culture ou un pays : le score de lieu est <b>plein dans tout le cercle d’incertitude</b>, puis décroît avec la distance (échelle 1 500 km).</li>
+    <li><b>Quand</b> : choisissez un bloc de 250 ans, de 3000 av. J.-C. à 2000. Dès que votre bloc touche la datation du musée, la date est pleine ; sinon elle baisse avec l’écart, plus doucement pour les objets très anciens.</li>
+    <li>Jusqu’à 5 000 points pour le lieu, 5 000 pour la date. Pas d’indice. Musée, type et matière sont donnés.</li>
+    <li>Après « Valider » : titre, artiste, texte du musée, et liens vers la notice du musée et Wikipédia. Les lieux sont donnés en pays actuels.</li>
+  </ul>
+  <div style="text-align:right"><button class="primary" onclick="this.closest('dialog').close()">Compris</button></div>
+</dialog>
+<dialog id="tzdlg" aria-label="Tableau agrandi">
+  <div class="bar"><span>Tableau</span><button type="button" id="tzclose" aria-label="Fermer">✕ Fermer</button></div>
+  <div id="tzv"><img id="tzimg" alt="Tableau à situer" draggable="false" referrerpolicy="no-referrer"></div>
+  <p class="hint">Molette, pincement ou double-clic pour zoomer sur un détail · glissez pour déplacer · Échap pour fermer.</p>
+</dialog>
+<dialog id="rules-tableaux">
+  <h2>Tableaux : comment jouer</h2>
+  <p>Un tableau célèbre s’affiche. Deux questions, dans l’ordre que vous voulez, sur le même écran :</p>
+  <ul>
+    <li><b>Période</b> : choisissez un des 16 blocs de la frise (de 1250 à 2026, par tranches de 50 ans). 3 essais ; un bloc raté vous dit si la réponse est plus tôt ou plus tard.</li>
+    <li><b>Pays</b> : cliquez sur la carte, sur le pays de l’artiste. 5 essais ; un clic raté donne la distance et la direction du bon pays. Recliquer sur un pays déjà essayé ne coûte rien.</li>
+    <li>La manche se termine quand les deux réponses sont terminées, ou quand vous cliquez sur « Révéler ». Vous découvrez alors le mouvement artistique, l’œuvre et un court portrait du peintre.</li>
+    <li>Pas de points : « Tableau suivant » en lance un autre, à l’infini. L’image s’agrandit d’un clic.</li>
+  </ul>
+  <div style="text-align:right"><button class="primary" onclick="this.closest('dialog').close()">Compris</button></div>
+</dialog>
+<dialog id="azdlg" aria-label="Image agrandie"><img id="azimg" alt="Image agrandie"></dialog>
+<script src="js/shim.js"></script>
+<script src="js/flags.js"></script>
+<script src="js/tableaux_api.js"></script>
+<script src="js/articles.js"></script>
+<script src="static/art.js"></script>
+<script src="static/tableaux.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+let game = null;           // {id, tokens, spans:{i:el}, hints:{i:{w,s}}, found:Set, guesses:[], over:bool}
+
+let TH = 0.55;             // hint threshold, sent by the server with each new game
+function heat(s) {         // TH -> yellow, ~0.9 -> red
+  const t = Math.min(1, Math.max(0, (s - TH) / Math.max(0.2, 0.9 - TH)));
+  return `hsl(${55 - 55 * t}, 90%, ${68 - 10 * t}%)`;
+}
+
+// geography hints (country/capital names): blue (far) -> yellow -> orange -> red (very close), whatever the semantic threshold
+function heatGeo(s) {
+  const hue = s < 0.45 ? 215 - 160 * (s / 0.45) : 55 - 55 * Math.min(1, (s - 0.45) / 0.45);
+  return `hsl(${hue}, ${s < 0.45 ? 70 : 90}%, ${s < 0.45 ? 72 - 6 * (1 - s / 0.45) : 68 - 10 * Math.min(1, (s - 0.45) / 0.45)}%)`;
+}
+const hc = h => h.geo ? heatGeo(h.s) : heat(h.s);
+
+// closeness %: similarity rescaled so the threshold ≈ 10 % and a synonym-level match ≈ 100 %
+const pctOf = s => Math.max(1, Math.min(99, Math.round(10 + 90 * (s - TH) / (1 - TH))));
+// instant tooltip (native title= is slow and unreliable on tiny elements)
+const tip = document.createElement('div'); tip.id = 'tip'; document.body.append(tip);
+// photo preview: hover, focus or tap on a thumbnail fills the reserved panel (#preview) under the article title
+function showPreview(im) {
+  const pv = $('#preview'); if (!pv) return;
+  pv.querySelector('img').src = im.src; pv.querySelector('p').textContent = im.dataset.cap || '';
+  pv.classList.add('on');
+  document.querySelectorAll('#text .gallery img.cur').forEach(x => x.classList.remove('cur')); im.classList.add('cur');
+}
+for (const ev of ['mouseover', 'click', 'focusin']) document.addEventListener(ev, e => {
+  const im = e.target.closest && e.target.closest('#text .gallery img'); if (!im) return;
+  showPreview(im);
+  if (ev === 'click') $('#preview').scrollIntoView({ block: 'nearest', behavior: 'smooth' });   // tap on a phone: the panel may sit below the fold
+});
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = 'block';
+  const r = t.getBoundingClientRect();
+  tip.style.left = Math.max(4, Math.min(innerWidth - tip.offsetWidth - 4, r.left + r.width / 2 - tip.offsetWidth / 2)) + 'px';
+  tip.style.top = (r.top - tip.offsetHeight - 6 < 0 ? r.bottom + 6 : r.top - tip.offsetHeight - 6) + 'px';
+});
+function setMsg(t) { $('#msg').textContent = t; }
+
+async function api(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: {'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) { let d = ''; try { d = (await r.json()).detail; } catch {} throw new Error(d || r.statusText); }
+  return r.json();
+}
+
+async function newGame() {
+  $('#text').textContent = 'Recherche d’un article…';
+  cancelHide($('#win')); $('#win').style.display = 'none'; $('#win').className = ''; $('#after')?.remove(); $('#hist').innerHTML = ''; setMsg('');
+  $('#new').disabled = true;
+  try {
+    const d = await api('api/new');
+    if (typeof d.th === 'number') TH = d.th;
+    game = { id: d.id, tokens: d.tokens, spans: {}, hints: {}, found: new Set(), guesses: [], over: false, total: d.n_words, words: {} };
+    render();
+    const dbg = $('#debug');   // only present when the server runs with DEBUG=1
+    dbg.hidden = !d.debug;
+    if (d.debug) {
+      $('#dbg-meta').textContent = `Titre : ${d.debug.title} — ${d.debug.words} mots (titre inclus)`;
+      $('#dbg-text').textContent = d.debug.text;
+      console.log('[debug]', d.debug.title, d.debug);
+    }
+    $('#count').textContent = 0; $('#found').textContent = 0; $('#total').textContent = d.n_words;
+    $('#word').focus();
+  } catch (e) { $('#text').textContent = 'Erreur : ' + e.message; }
+  $('#new').disabled = false;
+}
+
+function render() {
+  const box = $('#text'); box.textContent = ''; let prevTitle = false;
+  const addText = txt => {   // each newline run = one real gap (never at the very start, never twice in a row)
+    txt.split(/\n+/).forEach((part, k) => {
+      if (k && box.lastChild && !box.lastChild.matches?.('.pgap,.brk')) { const g = document.createElement('span'); g.className = 'pgap'; box.append(g); }
+      if (part) box.append(document.createTextNode(part));
+    });
+  };
+  for (const t of game.tokens) {
+    if (t.p !== undefined) {
+      if (prevTitle && t.p.startsWith('\n')) { const b = document.createElement('span'); b.className = 'brk'; box.append(b); addText(t.p.replace(/^\n+/, '')); }
+      else addText(t.p);
+      prevTitle = false; continue;
+    }
+    prevTitle = !!t.h;
+    const s = document.createElement('span');
+    s.className = 'w' + (t.h ? ' ttl' : ''); s.style.width = (t.w * 0.62 + 0.3) + 'em'; s.dataset.i = t.i;
+    if (t.h) s.dataset.t = ' ttl';   // title word: keep the class when revealed / hinted
+    game.spans[t.i] = s; box.append(s);
+  }
+  if (box.lastChild?.matches?.('.pgap')) box.lastChild.remove();
+}
+
+function reveal(i, word, cls = '') {
+  const s = game.spans[i]; if (!s) return;
+  delete s.dataset.tip;
+  dropClose(i);
+  s.className = 'w rev ' + cls + (s.dataset.t || ''); s.style.width = ''; s.style.minWidth = ''; s.style.background = ''; s.textContent = word;
+  game.words[i] = word; delete game.hints[i];
+}
+
+// the guess whose close-word is currently printed in each block: only that guess lists the block as "close"
+const owner = {};
+function dropClose(i) {
+  const e = owner[i]; if (!e) return;
+  delete owner[i];
+  e.close = e.close.filter(h => h.i !== i); paint(e);
+}
+
+function showHint(i, word, sim, entry, geo, km) {
+  const cur = game.hints[i];
+  if (game.words[i] !== undefined || (cur && cur.s >= sim)) return false;   // another word is closer: nothing printed
+  dropClose(i);
+  game.hints[i] = { w: word, s: sim };
+  owner[i] = entry; entry.close.push({ i, s: sim, geo: !!geo });
+  const s = game.spans[i];
+  if (s.dataset.w0 === undefined) s.dataset.w0 = s.style.width;   // keep the hidden word's width as a minimum, grow to fit the guess
+  s.style.minWidth = s.dataset.w0; s.style.width = 'auto';
+  s.className = 'w hint' + (s.dataset.t || ''); s.style.background = geo ? heatGeo(sim) : heat(sim); s.textContent = word; s.dataset.tip = geo ? `proche · ${Math.round(sim * 100)} % · ≈ ${km} km` : `proche · ${pctOf(sim)} %`;
+  return true;
+}
+
+function pulse(i) {            // briefly ring a freshly hinted block so it is easy to spot
+  const s = game.spans[i]; if (!s || !s.classList.contains('hint')) return;
+  s.classList.remove('pulse'); void s.offsetWidth; s.classList.add('pulse');
+}
+
+function addHistory(r) {
+  const entry = { word: r.word, exact: r.matches, close: [], li: document.createElement('li') };
+  game.guesses.unshift(entry);
+  entry.li.onclick = () => {
+    const was = entry.li.classList.contains('hl');
+    document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl'));
+    if (was) return;   // second click: back to normal
+    entry.li.classList.add('hl');
+    const pos = [...entry.exact.map(m => m.i), ...entry.close.map(h => h.i)];
+    pos.forEach(i => game.spans[i] && game.spans[i].classList.add('hl'));
+    const first = pos.map(i => game.spans[i]).filter(Boolean)
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+    if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+  $('#hist').prepend(entry.li);
+  return entry;
+}
+
+// one round pip per occurrence actually printed in the text, ordered by closeness:
+// exact (green) first, then close from hottest (red) to coolest (yellow)
+function paint(e) {
+  const MAXP = 12;
+  const pips = [...e.exact.map(() => ({ c: '#3a9d5d' })), ...[...e.close].sort((x, y) => y.s - x.s).map(h => ({ c: hc(h) }))];
+  const shown = pips.slice(0, MAXP).map(p => `<i class="pip" style="background:${p.c}"></i>`).join('');
+  const over = pips.length > MAXP;      // the count only appears when the pips overflow
+  e.li.innerHTML = `<span class="l"></span><span class="r"><span class="pips">${shown}</span>${over ? `<span class="n">+${pips.length - MAXP}</span>` : ''}</span>`;
+  const top = e.close.length ? e.close.reduce((a, b) => (b.s > a.s ? b : a)) : null;
+  const dot = e.exact.length ? '#3a9d5d' : top ? hc(top) : '';
+  const l = e.li.querySelector('.l');
+  l.innerHTML = dot ? `<span class="dot" style="background:${dot}"></span>` : '';
+  l.append(document.createTextNode(e.word));
+}
+
+async function guess(word) {
+  if (!game || game.over) return;
+  document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl'));
+  let d;
+  try { d = await api('api/guess', { id: game.id, word }); }
+  catch (e) { setMsg(e.message); return; }
+  const notes = [];
+  for (const r of d.results) {
+    if (r.corrected_from) notes.push(r.already ? `« ${r.corrected_from} » → « ${r.word} » : déjà essayé` : `« ${r.corrected_from} » corrigé en « ${r.word} »`);
+    else if (r.already) { const h = game.guesses.find(e => e.word.toLowerCase() === r.word.toLowerCase()); if (h) { h.li.scrollIntoView({ block: 'nearest' }); h.li.classList.add('hl'); setTimeout(() => h.li.classList.remove('hl'), 900); } }
+    if (r.already) continue;
+    r.matches.forEach(m => { reveal(m.i, m.w, 'flash'); game.found.add(m.i); });
+    const entry = addHistory(r);
+    r.hints.forEach(h => { if (showHint(h.i, r.word, h.s, entry, h.geo, h.km)) pulse(h.i); });
+    paint(entry);
+
+  }
+  $('#count').textContent = game.guesses.length;
+  $('#found').textContent = game.found.size;
+  setMsg(notes.join(' · '));
+  if (d.won) finish(d.end, true);
+}
+
+// a result box that disappears by itself: 1.5 s visible, 0.5 s fade, hovering pauses it (used by #win and the Flags banner)
+function cancelHide(el) { clearTimeout(el._hideT); el.classList.remove('fade'); el.onmouseenter = el.onmouseleave = null; }
+function autoHide(el, done) {
+  cancelHide(el);
+  const arm = () => { clearTimeout(el._hideT); el._hideT = setTimeout(() => {
+    el.classList.add('fade');
+    el._hideT = setTimeout(() => { if (!el.classList.contains('fade')) return; if (done) done(); el.style.display = 'none'; }, 520);
+  }, 1500); };
+  el.onmouseenter = () => { clearTimeout(el._hideT); el.classList.remove('fade'); };
+  el.onmouseleave = arm;
+  arm();
+}
+function finish(end, won) {
+  game.over = true;
+  end.words.forEach((w, i) => { if (game.words[i] === undefined) reveal(i, w, won ? 'miss' : 'end'); });
+  document.querySelectorAll('#text .w.end').forEach(e => e.classList.add('end'));
+  const win = $('#win'); win.style.display = 'block'; win.className = won ? 'won' : 'lost';
+  win.innerHTML = `<h2>${won ? 'Bravo !' : 'C’était…'}</h2><div>L’article était <b></b>.</div>
+    <div class="btns"><a class="lnk" target="_blank" rel="noopener"><button>Lire sur Wikipédia</button></a><button class="primary" id="share">Partager</button></div>`;
+  win.querySelector('b').textContent = end.title;
+  win.querySelector('a').href = end.url;
+  finishStats(won, win);
+  loadMedia(game.id, end.title);
+}
+// photos of a finished game, fetched after the result is shown (they take a few Wikipedia calls)
+async function loadMedia(id, title) {
+  let end; try { const r = await fetch('api/media/' + id); if (!r.ok) return; end = await r.json(); } catch { return; }
+  if (!game || game.id !== id || $('#text .gallery')) return;   // a new game started meanwhile, or already shown
+  const items = [];   // main photo first, then the flag (country, or the country of a city), then the other photos
+  if (end.image) items.push({ url: end.image, caption: title });
+  if (end.flag) items.push({ url: end.flag, caption: 'Drapeau — ' + decodeURIComponent(end.flag.split('?')[0].split('/').pop()).replace(/\.\w+$/, ''), flag: true });
+  (end.pics || []).forEach(p => { if (p.url !== end.image) items.push(p); });
+  if (items.length) {
+    const g = document.createElement('div'); g.className = 'gallery';
+    items.forEach(p => {
+      const gi = document.createElement('img');
+      gi.src = p.url; gi.alt = p.caption; gi.dataset.cap = p.caption; gi.tabIndex = 0; gi.onerror = () => { gi.remove(); if (!g.querySelector('img')) { g.remove(); $('#preview')?.remove(); } };   // no empty block if every photo fails
+      if (p.flag) gi.className = 'flag';
+      g.append(gi);
+    });
+    const pv = document.createElement('div'); pv.id = 'preview';
+    pv.innerHTML = '<img alt=""><p>Survolez ou touchez une photo pour l’agrandir.</p>';
+    const brk = $('#text .brk');   // everything goes under the “Depuis Wikiguessr” line
+    if (brk) { brk.after(g); g.after(pv); } else { $('#text').prepend(pv); $('#text').prepend(g); }   // order: subtitle, thumbnails, preview, text
+  }
+}
+function finishStats(won, win) {
+  const n = game.guesses.length, pct = Math.round(100 * game.found.size / Math.max(1, game.total));
+  win.querySelector('#share').onclick = async e => {
+    const t = `Wikiguessr — ${won ? `trouvé en ${n} essai${n > 1 ? 's' : ''}` : 'abandon'} (${pct} % des mots)`;
+    try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copié !'; } catch { e.target.textContent = t; }
+  };
+  win.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  autoHide(win, () => {   // the buttons then move to the sidebar
+    const b = win.querySelector('.btns'); b.id = 'after'; b.removeAttribute('class'); $('aside .stats').after(b);
+  });
+}
+
+$('#form').addEventListener('submit', e => {
+  e.preventDefault(); const v = $('#word').value.trim();
+  if (MODE === 'drapeaux') return Flags.submit(v);
+  $('#word').value = ''; if (v) guess(v);
+});
+const isArt = m => m === 'artefacts';
+$('#new').onclick = () => isArt(MODE) ? Art.next() : MODE === 'tableaux' ? Tableaux.next() : MODE === 'drapeaux' ? Flags.next() : newGame();
+$('#help').onclick = () => MODE === 'tableaux' ? Tableaux.help() : isArt(MODE) ? Art.help() : (MODE === 'drapeaux' ? $('#rules-flags') : $('#rules')).showModal();
+$('#giveup').onclick = async () => {
+  if (MODE === 'tableaux') return Tableaux.reveal();
+  if (isArt(MODE)) return Art.pass();
+  if (MODE === 'drapeaux') return Flags.reveal();
+  if (!game || game.over) return;
+  try { finish(await api('api/giveup/' + game.id), false); } catch (e) { setMsg(e.message); }
+};
+// ======================= mode switch =======================
+let MODE = null, pedStarted = false;
+const HIDDEN = new Set(['artefacts']);   // modes kept in the code but not reachable (no tab, no hash)
+const MKEY = 'pedantix-mode', drafts = {};   // storage key kept from the old name: renaming it would forget players' last mode
+const MODES = {
+  articles: { sec: '#mode-articles', title: 'Wikiguessr', sub: 'The free encyclopedia you fill in yourself', ph: 'Proposez un mot…', give: 'Abandonner', neu: 'Nouvel article', doc: 'Wikiguessr' },
+  drapeaux: { sec: '#mode-flags', title: 'Wikiguessr', sub: 'The free encyclopedia you fill in yourself', ph: 'Nom du pays…', give: 'Révéler la réponse', neu: 'Drapeau suivant', doc: 'Wikiguessr · Drapeaux' },
+  artefacts: { sec: '#mode-art', title: 'Wikiguessr', sub: 'The free encyclopedia you fill in yourself', ph: '', give: 'Je passe', neu: 'Œuvre suivante', doc: 'Wikiguessr · Artefacts' },
+  tableaux: { sec: '#mode-tableaux', title: 'Wikiguessr', sub: 'The free encyclopedia you fill in yourself', ph: '', give: 'Révéler la réponse', neu: 'Tableau suivant', doc: 'Wikiguessr · Tableaux' },
+};
+function syncDock() {
+  const hide = (MODE === 'drapeaux' && Flags.stage() !== 1) || MODE === 'artefacts' || MODE === 'tableaux';
+  $('#dock').hidden = hide;
+  document.body.classList.toggle('nodock', hide);
+  if (typeof layoutHeader === 'function') layoutHeader();
+}
+function setMode(m) {
+  if (m === MODE) return;
+  if (MODE) drafts[MODE] = $('#word').value;
+  MODE = m;
+  const c = MODES[m];
+  for (const k in MODES) $(MODES[k].sec).hidden = true;
+  $(c.sec).hidden = false;
+  for (const k in MODES) $('#tab-' + k)?.setAttribute('aria-selected', k === m);
+  document.body.classList.toggle('m-flags', m === 'drapeaux');
+  $('#ttl').textContent = c.title; $('#sub').textContent = c.sub; document.title = c.doc;
+  $('#word').placeholder = c.ph; $('#word').value = drafts[m] || '';
+  for (const [id, t] of [['giveup', c.give], ['new', c.neu]]) { const b = $('#' + id); b.title = t; b.setAttribute('aria-label', t); }
+  $('#new').disabled = false;
+  try { localStorage.setItem(MKEY, m); } catch {}
+  if (m === 'drapeaux') Flags.show();
+  else if (m === 'tableaux') Tableaux.show();
+  else if (m === 'artefacts') Art.show(m);
+  else if (!pedStarted) { pedStarted = true; newGame(); }
+  syncDock();
+}
+function applyHash() {
+  let m = location.hash.slice(1);
+  if (!MODES[m] || HIDDEN.has(m)) {
+    try { m = localStorage.getItem(MKEY); } catch { m = null; }
+    if (!MODES[m] || HIDDEN.has(m)) m = 'articles';
+    history.replaceState(null, '', '#' + m);
+  }
+  setMode(m);
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { if (b.dataset.mode !== MODE) location.hash = b.dataset.mode; });
+window.addEventListener('hashchange', applyHash);
+document.querySelectorAll('[data-act]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('#' + a.dataset.act).click(); }));
+
+// ======================= flags mode =======================
+const Flags = (() => {
+  const W = 960, H = 500;
+  // polygons whose id is null in world-atlas but that belong to a country of the list
+  const ALIAS = { 'Somaliland': '706', 'N. Cyprus': '196', 'Kosovo': 'XKX' };
+  const numOf = f => f.id ?? ALIAS[f.properties.name] ?? null;
+  let G = null, started = false, mapReady = null, rounds = 0;
+  let openZoom = null, zoomOpener = null;   // flag zoom view (set below)
+  let NAMES = null, tipTimer = null, tipFor = null;   // NAMES: fetched only once a round is over, so the map never gives names away while playing
+  let geo = null, feats = [], paths = null, projection = null, zoom = null, svg = null, gz = null, mark = null, curK = 1;
+
+  const STORE = 'pedantix-flags-stats';   // old name kept: renaming it would reset players' stats
+  const loadStats = () => { try { return Object.assign({ won: 0, streak: 0, best: 0, assisted: 0 }, JSON.parse(localStorage.getItem(STORE))); } catch { return { won: 0, streak: 0, best: 0, assisted: 0 }; } };
+  let stats = loadStats();
+  const drawStats = () => { $('#fwon').textContent = stats.won; $('#fstreak').textContent = stats.streak; $('#fbest').textContent = stats.best; $('#fassisted').textContent = stats.assisted; $('#fround').textContent = Math.max(1, rounds); };
+  const saveStats = () => { try { localStorage.setItem(STORE, JSON.stringify(stats)); } catch {} drawStats(); };
+
+  function resetMsg(m) { cancelHide(m); m.style.display = ''; }
+  function setMsg(t, good) { const m = $('#fmsg'); resetMsg(m); m.className = 'notice' + (good ? ' good' : ''); m.textContent = t || ''; }
+  // end of a round: green box for a success (a helped success says so), soft red for any end without success; both fade away after 2 s
+  function endBanner(won, nom) {
+    setMsg(won ? (G.assisted ? 'Bien joué, avec un coup de pouce !' : 'Bravo !') : `C’était : ${nom}.`, won);
+    const m = $('#fmsg'); m.classList.add('autofade'); autoHide(m);
+  }
+  // heat levels 0..4 (glacial → brûlant), same palette on the dots, the heat word and the map
+  const HEAT = ['#3d6fb6', '#6fa8dc', '#f2c94c', '#f08a24', '#d33a2c'];
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const arrow = r => { const a = el('span', 'ar', r.arrow); a.setAttribute('aria-label', r.dir_label); a.title = r.dir_label; return a; };
+  // structured hint line: ● Name — Relation · zone · ≈ 600 km · la réponse est ↗ au nord-est   [chaud]
+  function showHint(r, click) {
+    const m = $('#fmsg'); resetMsg(m); m.className = 'notice hint'; m.replaceChildren();
+    m.setAttribute('aria-label', r.text);
+    const dot = el('i', 'hd'); dot.style.background = HEAT[r.heat.level];
+    const name = click ? (r.clicked || 'en pleine mer') : r.nom;
+    const head = el('span', 'chip'); head.append(dot, document.createTextNode(' '));
+    if (click) head.append(document.createTextNode('Clic : '));
+    head.append(el('b', null, name));
+    m.append(head);
+    if (!click) m.append(el('span', 'chip', r.relation + (r.zone ? ' · ' + r.zone : '')));
+    m.append(el('span', 'chip', r.km_label));
+    const ans = el('span', 'chip'); ans.append(document.createTextNode('la réponse est '), arrow(r), document.createTextNode(' ' + r.dir_label));
+    m.append(ans);
+    if (r.dup) m.append(el('span', 'chip dupe', 'déjà essayé'));
+    const hl = el('span', 'hl', r.heat.label); hl.style.color = r.heat.level === 2 ? 'var(--ink)' : HEAT[r.heat.level]; m.append(hl);
+  }
+  // sidebar: one compact line per try, closest first; the full detail is in the tooltip
+  let tries = [];
+  function addTry(r, click) {
+    if (!click && tries.some(t => !t.click && t.name === r.nom)) return;
+    tries.push({ name: click ? (r.clicked || 'en pleine mer') : r.nom, click, km: r.km, kml: r.km_label, ar: r.arrow, lv: r.heat.level, full: r.text, dl: r.dir_label });
+    drawTries();
+  }
+  function drawTries() {
+    const ul = $('#fhist');
+    if (!tries.length) { ul.innerHTML = '<li class="none">Aucun pour l’instant</li>'; return; }
+    ul.replaceChildren(...[...tries].sort((a, b) => a.km - b.km).map(t => {
+      const li = el('li'); li.title = t.full; li.tabIndex = 0;
+      const dot = el('i', 'hd'); dot.style.background = HEAT[t.lv];
+      const nm = el('span', 'nm'); nm.textContent = t.name; if (t.click) li.className = 'clk';
+      const km = el('span', 'km', t.kml.replace('≈ ', '≈\u00a0').replace(' km', '\u00a0km')); const ar = el('span', 'ar', t.ar); ar.setAttribute('aria-label', t.dl);
+      li.setAttribute('aria-label', t.full); li.append(dot, nm, km, ar); return li;
+    }));
+  }
+  function clearTries() { tries = []; drawTries(); }
+  // fixed-width grey bars: no hint about the length of the hidden name
+  const ph = () => { const s = document.createElement('span'); s.className = 'ph'; return s; };
+  const locked = () => { const e = document.createElement('em'); e.className = 'locked'; e.textContent = 'verrouillé'; return e; };
+  const txt = s => document.createTextNode(s);
+  function renderInfo() {
+    const s = G ? G.stage : 1, nom = G && G.nom, res = G && G.res;
+    $('#fname').replaceChildren(nom ? txt(nom) : ph());
+    $('#i-pays').replaceChildren(nom ? txt(nom) : ph());
+    $('#i-cap').replaceChildren(res ? txt(res.cap) : ph());
+    if (!res) $('#i-loc').replaceChildren(locked());
+    else if (!$('#fmini')) $('#i-loc').replaceChildren();
+    $('#fintro').textContent = s === 1 ? 'Ce drapeau est celui d’un pays à retrouver. Saisissez son nom dans la barre de recherche, en haut de la page.'
+      : s === 2 ? 'Il reste à situer ce pays : cliquez sur son emplacement sur la carte ci-dessous.'
+      : res ? `${res.nom} a pour capitale ${res.cap}.` : '';
+    $('#fintro').classList.toggle('stage2', s === 2);
+    $('#fmapsec').style.display = s >= 2 ? 'flow-root' : 'none';
+    if (s >= 2) $('#fmapsec').prepend($('#fmsg')); else $('#fstep').after($('#fmsg'));   // the notice stays next to what you are working on
+    $('#factions').style.display = s === 3 ? 'none' : '';
+    $('#fsections').hidden = !res; $('#fnext').hidden = !res;
+    if (res) fillSections(res);
+    $('#fassist').hidden = !(res && G.assisted);
+    $('#freveal').textContent = s === 1 ? 'Révéler le nom' : 'Révéler l’emplacement';
+    $('#fpass').textContent = 'Je passe';
+  }
+  const paras = (el, text) => el.replaceChildren(...String(text || '').split(/\n\s*\n/).filter(Boolean).map(t => { const p = document.createElement('p'); p.textContent = t.trim(); return p; }));
+  // history text with its illustrations: each picture goes right after the sentence that contains its "apres" excerpt
+  // (pictures sharing a sentence form one row); a picture whose excerpt is not found goes in a row at the end
+  const commons = f => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f);
+  function figRow(list) {
+    const row = el('div', 'hfigs');
+    for (const it of list) {
+      const fig = el('figure'), b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Agrandir : ' + it.legende);
+      const im = el('img'); im.loading = 'lazy'; im.alt = it.legende; im.src = commons(it.file) + '?width=320';
+      im.onerror = () => { fig.remove(); if (!row.children.length) row.remove(); };
+      b.append(im); b.onclick = () => openZoom(commons(it.file) + '?width=1600', b, im.src);
+      fig.append(b, el('figcaption', null, it.legende)); row.append(fig);
+    }
+    return row;
+  }
+  function histoWithFigs(box, text, illus) {
+    const out = [], left = [...(illus || [])];
+    for (const para of String(text || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean)) {
+      // sentence ends: ". " (or !?…) followed by a capital, or the end of the paragraph
+      const ends = [...para.matchAll(/[.!?…](?=\s+[«"A-ZÀ-ÖØ-Þ]|\s*$)/g)].map(m => m.index + 1);
+      if (!ends.length || ends[ends.length - 1] < para.length) ends.push(para.length);
+      const at = new Map();
+      for (const it of [...left]) {
+        const i = it.apres ? para.indexOf(it.apres) : -1;
+        if (i < 0) continue;
+        const end = ends.find(e => e > i);
+        at.set(end, [...(at.get(end) || []), it]); left.splice(left.indexOf(it), 1);
+      }
+      let from = 0;
+      for (const end of [...at.keys()].sort((a, b) => a - b)) {
+        out.push(el('p', null, para.slice(from, end).trim()), figRow(at.get(end))); from = end;
+      }
+      if (from < para.length) out.push(el('p', null, para.slice(from).trim()));
+    }
+    if (left.length) out.push(figRow(left));
+    box.replaceChildren(...out);
+  }
+  function fillSections(res) {
+    paras($('#fsymtext'), res.sym); histoWithFigs($('#fhisto'), res.histoire, res.illus);
+    const box = $('#fsemio'); box.replaceChildren();
+    for (const e of res.semio || []) { const h = document.createElement('h3'); h.textContent = e.titre; const d = document.createElement('div'); paras(d, e.texte); box.append(h, d); }
+    $('#fsections > h2:last-of-type').hidden = box.hidden = !(res.semio || []).length;
+  }
+  function setStep() {
+    const s = G ? G.stage : 1;
+    const dots = `<span class="dots"><i class="${s === 1 ? 'on' : 'done'}"></i><i class="${s === 2 ? 'on' : s === 3 ? 'done' : ''}"></i></span>`;
+    $('#fstep').innerHTML = dots + (s === 1 ? 'Étape 1 sur 2 · Quel est ce pays ?' : s === 2 ? 'Étape 2 sur 2 · Où se trouve-t-il ?' : 'Manche terminée');
+    renderInfo();
+    if (MODE === 'drapeaux') syncDock();
+  }
+  const loadScript = src => new Promise((ok, ko) => {
+    const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = () => ko(new Error('chargement de ' + src)); document.head.append(el);
+  });
+
+  async function initMap() {
+    await loadScript('static/vendor/d3.min.js');
+    await loadScript('static/vendor/topojson-client.min.js');
+    const topo = await (await fetch('static/vendor/countries-50m.json')).json();
+    feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.id !== '010');   // no Antarctica
+    projection = d3.geoNaturalEarth1().fitExtent([[4, 4], [W - 4, H - 4]], { type: 'Sphere' });
+    geo = d3.geoPath(projection);
+    svg = d3.select('#fmap'); gz = d3.select('#fgz');
+    paths = gz.selectAll('path.fc').data(feats).join('path').attr('class', 'fc').attr('d', geo);
+    mark = gz.append('circle').attr('class', 'fmark').attr('r', 0).style('display', 'none');
+    zoom = d3.zoom().scaleExtent([1, 400]).extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]]).clickDistance(4)
+      .on('zoom', e => { curK = e.transform.k; gz.attr('transform', e.transform); mark.attr('r', 11 / curK); });
+    svg.call(zoom).on('dblclick.zoom', null);
+    $('#fzin').onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.8);
+    $('#fzout').onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.8);
+    $('#fzreset').onclick = () => svg.transition().duration(300).call(zoom.transform, home());
+    // end of round only: hover (mouse/pen) or tap (touch) shows the country name; one delegated listener for all polygons
+    svg.on('pointermove.nm', e => { if (e.pointerType !== 'touch') showName(e); });
+    svg.on('pointerleave.nm', hideName);
+    let down = null;
+    svg.on('pointerdown.chk', e => { down = [e.clientX, e.clientY]; });
+    svg.on('click', e => {
+      if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;   // it was a drag
+      if (G && G.stage === 3) { showName(e); if (e.pointerType === 'touch') { clearTimeout(tipTimer); tipTimer = setTimeout(hideName, 2800); } return; }   // tap on a phone: name for a few seconds
+      onMapClick(e);
+    });
+    svg.call(zoom.transform, home());
+  }
+  const ftip = document.createElement('div'); ftip.id = 'ftip'; document.body.append(ftip);
+  function hideName() { clearTimeout(tipTimer); ftip.style.display = 'none'; tipFor = null; }
+  function showName(e) {
+    if (!G || G.stage !== 3 || !NAMES) { if (ftip.style.display !== 'none') hideName(); return; }
+    const el = e.target, ring = el.classList && el.classList.contains('fmark');
+    const f = el.classList && el.classList.contains('fc') ? el.__data__ : null;
+    if (!f && !ring) { hideName(); return; }
+    let txt;
+    if (ring) txt = G.nom + ' ✓';
+    else { const n = numOf(f); txt = (NAMES[n] ?? f.properties.name) + (G.res && n && n === G.res.num ? ' ✓' : ''); }
+    if (txt !== tipFor) { ftip.textContent = txt; tipFor = txt; }
+    ftip.style.display = 'block';
+    const w = ftip.offsetWidth, h = ftip.offsetHeight;   // follow the cursor, kept inside the window
+    ftip.style.left = Math.max(4, Math.min(innerWidth - w - 4, e.clientX + 12)) + 'px';
+    ftip.style.top = (e.clientY + 18 + h > innerHeight ? e.clientY - h - 10 : e.clientY + 18) + 'px';
+  }
+  // on phones the full world is tiny: start closer (zoom out still possible)
+  function home() {
+    if (innerWidth >= 600) return d3.zoomIdentity;
+    const [px, py] = projection([15, 15]), k = 1.9;
+    return d3.zoomIdentity.translate(W / 2 - k * px, H / 2 - k * py).scale(k);
+  }
+  function resetMap() {
+    if (!svg) return;
+    paths.classed('ok', false).classed('bad', false).classed('heat', false).style('fill', null);
+    gz.selectAll('.hdot').remove();
+    mark.style('display', 'none').classed('tipon', false);
+    hideName();
+    svg.call(zoom.transform, home());
+  }
+  async function onMapClick(e) {
+    if (!G || G.stage !== 2 || G.busy) return;
+    const [x, y] = d3.pointer(e, gz.node());
+    const ll = projection.invert([x, y]);
+    const f = e.target.classList && e.target.classList.contains('fc') ? e.target.__data__ : null;
+    const body = { id: G.id, num: f ? numOf(f) : null, land: !!f };
+    if (ll && isFinite(ll[0]) && isFinite(ll[1])) { body.lon = ll[0]; body.lat = ll[1]; }
+    G.busy = true;
+    try {
+      const r = await api('api/flags/locate', body);
+      if (r.ok) return endRound(r, true);
+      showHint(r, true); addTry(r, true);
+      const col = HEAT[r.heat.level];
+      if (f) d3.select(e.target).classed('heat', true).style('fill', col);
+      else if (ll) gz.append('circle').attr('class', 'hdot').attr('cx', x).attr('cy', y).attr('r', 6 / curK).style('fill', col);
+    } catch (err) { setMsg(err.message); }
+    G.busy = false;
+  }
+  function zoomToLonLat(lon, lat, k) {
+    const [px, py] = projection([lon, lat]);
+    svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * px, H / 2 - k * py).scale(k));
+  }
+
+  // flag zoom view: opened on any step; the large image is requested by round id (no country code anywhere)
+  (() => {
+    const dlg = $('#fzdlg'), v = $('#fzv'), im = $('#fzimg');
+    let s = 1, tx = 0, ty = 0; const pts = new Map(); let pinch = 0, moved = false;
+    const apply = () => {
+      const maxX = Math.max(0, (im.offsetWidth * s - v.clientWidth) / 2), maxY = Math.max(0, (im.offsetHeight * s - v.clientHeight) / 2);
+      tx = Math.max(-maxX, Math.min(maxX, tx)); ty = Math.max(-maxY, Math.min(maxY, ty));
+      im.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; v.classList.toggle('z', s > 1);
+    };
+    const zoomAt = (k, cx, cy) => {   // keep the point under the cursor fixed
+      const r = v.getBoundingClientRect(), px = cx - r.left - r.width / 2, py = cy - r.top - r.height / 2;
+      const ns = Math.max(1, Math.min(6, s * k)), f = ns / s;
+      tx = px - (px - tx) * f; ty = py - (py - ty) * f; s = ns; if (s === 1) tx = ty = 0; apply();
+    };
+    openZoom = (src, opener, fallback) => {
+      s = 1; tx = ty = 0; im.style.transform = ''; zoomOpener = opener;
+      im.onerror = () => { im.onerror = null; if (fallback) im.src = fallback; };   // large version unavailable: fall back to the small one
+      im.src = src;
+      dlg.showModal();
+    };
+    $('#fzoom').onclick = () => { if (G) openZoom(`api/flags/img/${G.id}?size=large`, $('#fzoom'), $('#fflag').src); };
+    $('#fzclose').onclick = () => dlg.close();
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // click on the backdrop
+    dlg.addEventListener('close', () => { im.removeAttribute('src'); pts.clear(); if (G && G.stage === 1 && MODE === 'drapeaux') $('#word').focus(); else (zoomOpener && zoomOpener.isConnected ? zoomOpener : $('#fzoom')).focus({ preventScroll: true }); });
+    v.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0018), e.clientX, e.clientY); }, { passive: false });
+    v.addEventListener('dblclick', e => { if (s > 1) { s = 1; tx = ty = 0; apply(); } else zoomAt(3, e.clientX, e.clientY); });
+    v.addEventListener('pointerdown', e => { v.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = false; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+    v.addEventListener('pointermove', e => {
+      const p = pts.get(e.pointerId); if (!p) return;
+      if (pts.size === 2) {
+        pts.set(e.pointerId, [e.clientX, e.clientY]); const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch) zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; return;
+      }
+      if (s > 1) { tx += e.clientX - p[0]; ty += e.clientY - p[1]; apply(); }
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+    });
+    const up = e => { pts.delete(e.pointerId); pinch = 0; };
+    v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+    addEventListener('resize', () => { if (dlg.open) apply(); });
+  })();
+
+  async function newRound() {
+    G = null; rounds++; drawStats(); setMsg(''); clearTries(); $('#fdebug').hidden = true;
+    $('#fmini')?.remove();
+    const fl = $('#fflag'); $('#fzoom').hidden = true;
+    $('#word').value = ''; $('#word').disabled = true; $('#fpass').disabled = $('#freveal').disabled = true;
+    setStep();
+    try {
+      const d = await api('api/flags/new');
+      G = { id: d.id, stage: 1, busy: false };
+      const fd = $('#fdebug'); fd.hidden = !d.debug;   // only when the server runs with DEBUG=1
+      if (d.debug) { $('#fdbg').textContent = JSON.stringify(d.debug, null, 1); console.log('[debug flags]', d.debug); }
+      fl.onload = () => { $('#fzoom').hidden = false; };
+      fl.onerror = () => setMsg('Le drapeau n’a pas pu être chargé (réseau ?).');
+      fl.src = `api/flags/img/${d.id}`;
+      resetMap(); setStep();
+      $('#word').disabled = false; $('#fpass').disabled = $('#freveal').disabled = false;
+      if (MODE === 'drapeaux') $('#word').focus();
+    } catch (e) { setMsg('Erreur : ' + e.message); }
+  }
+
+  async function submit(v) {
+    if (!G || G.stage !== 1 || !v || G.busy) return;
+    G.busy = true;
+    try {
+      const r = await api('api/flags/name', { id: G.id, name: v });
+      if (r.ok) {
+        await mapReady;
+        $('#word').value = ''; drafts.drapeaux = '';
+        G.nom = r.nom; G.stage = 2; setStep();
+        setMsg(`✓ ${r.nom} ! Maintenant, cliquez sur la carte à son emplacement.`, true);
+      } else if (r.known === false) { setMsg(r.text || 'Pays inconnu'); $('#fmsg').classList.add('hint'); $('#word').select(); }
+      else { showHint(r, false); addTry(r, false); $('#word').select(); }
+    } catch (err) { setMsg(err.message); }
+    G.busy = false;
+  }
+  async function revealName() {
+    if (!G || G.stage !== 1 || G.busy) return;
+    G.busy = true;
+    try {
+      const r = await api('api/flags/revealname', { id: G.id });
+      await mapReady;
+      $('#word').value = ''; drafts.drapeaux = '';
+      G.nom = r.nom; G.stage = 2; G.assisted = true; setStep();
+      setMsg(`Le pays était : ${r.nom}. Reste à le situer : cliquez sur la carte (indices chaud/froid).`, true);
+    } catch (err) { setMsg(err.message); }
+    G.busy = false;
+  }
+  async function giveUp(thenNext) {
+    if (!G || G.stage === 3 || G.busy) return;
+    G.busy = true;
+    try {
+      const r = await api('api/flags/giveup', { id: G.id });
+      if (thenNext) { stats.streak = 0; saveStats(); return newRound(); }
+      await endRound(r, false);
+    } catch (err) { setMsg(err.message); G.busy = false; }
+  }
+
+  async function endRound(r, won) {
+    G.stage = 3; G.busy = false; G.nom = r.nom; G.res = r;
+    if (won && G.assisted) { stats.assisted++; stats.streak = 0; }   // helped round: success, but not a clean one
+    else if (won) { stats.won++; stats.streak++; stats.best = Math.max(stats.best, stats.streak); }
+    else { stats.streak = 0; }
+    saveStats();
+    setStep(); endBanner(won, r.nom);
+    $('#fnext').focus({ preventScroll: true });
+    await mapReady;
+    if (!paths) return;
+    if (!NAMES) { try { NAMES = await (await fetch('api/flags/names')).json(); } catch { NAMES = {}; } }
+    paths.classed('ok', d => r.num && numOf(d) === r.num);
+    const mini = d3.select('#i-loc').append('svg').attr('id', 'fmini').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Carte de localisation');
+    mini.selectAll('path').data(feats).join('path').attr('class', d => 'mc' + (r.num && numOf(d) === r.num ? ' ok' : '')).attr('d', geo);
+    const [mx, my] = projection([r.lon, r.lat]);
+    mini.append('circle').attr('class', 'mmark').attr('cx', mx).attr('cy', my).attr('r', 18);
+    const mine = r.num ? feats.filter(f => numOf(f) === r.num) : [];
+    const size = Math.max(0, ...mine.map(f => { const [[x0, y0], [x1, y1]] = geo.bounds(f); return Math.max(x1 - x0, y1 - y0); }));
+    if (r.micro || !r.num || size < 14) {   // too small to spot on the world view: ring + zoom
+      mark.attr('cx', mx).attr('cy', my).attr('r', 11 / curK).style('display', null);
+      zoomToLonLat(r.lon, r.lat, r.micro || !r.num ? 14 : 8);
+      mark.classed('tipon', true);
+    }
+  }
+
+  function show() {
+    if (started) { if (G && G.stage === 1) $('#word').focus(); return; }
+    started = true; drawStats(); clearTries();
+    mapReady = initMap().catch(e => { setMsg('Erreur de chargement de la carte : ' + e.message); });
+    newRound();
+  }
+  $('#fpass').onclick = () => giveUp(true);
+  $('#freveal').onclick = () => (G && G.stage === 1 ? revealName() : giveUp(false));
+  $('#fnext').onclick = () => { newRound(); window.scrollTo({ top: 0 }); };
+  return {
+    show, submit, stage: () => (G ? G.stage : 1),
+    reveal: () => (G && G.stage === 1 ? revealName() : giveUp(false)),
+    next: () => (G && G.stage === 3 ? newRound() : giveUp(true)),
+  };
+})();
+
+// sticky header: on narrow screens the brand row scrolls away and only the search bar stays pinned
+function layoutHeader() {
+  const h = $('header'), dock = $('#dock'), root = document.documentElement;
+  root.style.setProperty('--hoff', '0px');
+  let off = 0;
+  if (!dock.hidden && innerWidth <= 700) {
+    const dy = dock.getBoundingClientRect().top - h.getBoundingClientRect().top;
+    if (dy > 20) off = -(dy - 8);
+  }
+  root.style.setProperty('--hoff', off + 'px');
+  root.style.setProperty('--hh', h.offsetHeight + 'px');
+}
+addEventListener('resize', layoutHeader);
+new ResizeObserver(layoutHeader).observe($('header'));
+layoutHeader();
+applyHash();
+</script>
+</body>
+</html>
