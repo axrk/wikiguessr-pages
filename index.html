@@ -1158,7 +1158,7 @@ const Flags = (() => {
       im.src = src;
       dlg.showModal();
     };
-    $('#fzoom').onclick = () => { if (G) openZoom(`api/flags/img/${G.id}?size=large`, $('#fzoom'), $('#fflag').src); };
+    $('#fzoom').onclick = () => { if (G) openZoom(G.imgLarge, $('#fzoom'), $('#fflag').src); };
     $('#fzclose').onclick = () => dlg.close();
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // click on the backdrop
     dlg.addEventListener('close', () => { im.removeAttribute('src'); pts.clear(); if (G && G.stage === 1 && MODE === 'drapeaux') $('#word').focus(); else (zoomOpener && zoomOpener.isConnected ? zoomOpener : $('#fzoom')).focus({ preventScroll: true }); });
@@ -1187,12 +1187,12 @@ const Flags = (() => {
     setStep();
     try {
       const d = await api('api/flags/new');
-      G = { id: d.id, stage: 1, busy: false };
+      G = { id: d.id, stage: 1, busy: false, imgLarge: d.img_large };
       const fd = $('#fdebug'); fd.hidden = !d.debug;   // only when the server runs with DEBUG=1
       if (d.debug) { $('#fdbg').textContent = JSON.stringify(d.debug, null, 1); console.log('[debug flags]', d.debug); }
       fl.onload = () => { $('#fzoom').hidden = false; };
       fl.onerror = () => setMsg('Le drapeau n’a pas pu être chargé (réseau ?).');
-      fl.src = `api/flags/img/${d.id}`;
+      fl.src = d.img;
       resetMap(); setStep();
       $('#word').disabled = false; $('#fpass').disabled = $('#freveal').disabled = false;
       if (MODE === 'drapeaux') $('#word').focus();
